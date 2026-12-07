@@ -1,0 +1,621 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#f5f5f7" />
+    <title>Fleetwise | Fleet management</title>
+    <!-- Pick the saved colors before drawing the page, so dark mode does not flash white. -->
+    <script src="theme.js"></script>
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="theme.css" />
+  </head>
+  <body>
+    <!-- Welcome page: the first thing visitors see. Its Log in button opens the login screen. -->
+    <section id="welcomeScreen" class="welcome">
+      <header class="welcome-bar">
+        <div class="brand"><span class="brandmark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.5 4 5.5v6c0 5 3.4 8.4 8 10 4.6-1.6 8-5 8-10v-6z" /><path d="M7.5 14v-2.2l1-.6 1-2.7h5l1 2.7 1 .6V14zM9 14v1.2m6-1.2v1.2" /></svg></span><strong>Fleetwise</strong></div>
+        <a class="btn welcome-login" href="#login">Log in</a>
+      </header>
+      <main>
+        <div class="login-brand welcome-hero">
+          <div>
+            <h1>Keep every patrol vehicle ready.</h1>
+            <p>Vehicle records, repairs, and replacement plans for every station in one place.</p>
+            <a class="btn welcome-start" href="#login">Log in to your account</a>
+          </div>
+        </div>
+        <ul class="welcome-cards">
+          <li><span class="welcome-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 17v-4l2-5h12l2 5v4M4 13h16M7 17v2m10-2v2M4 17h16" /></svg></span><h2>Vehicle records</h2><p>See every unit and its status.</p></li>
+          <li><span class="welcome-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8V5a1 1 0 0 1 1-1h3m8 0h3a1 1 0 0 1 1 1v3m0 8v3a1 1 0 0 1-1 1h-3m-8 0H5a1 1 0 0 1-1-1v-3M12 8v5m0 3v.01" /></svg></span><h2>AI damage check</h2><p>Find visible damage from a photo.</p></li>
+          <li><span class="welcome-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l4 4v14H7zM14 3v5h4M10 12h5m-5 4h5" /></svg></span><h2>Maintenance reports</h2><p>Report repairs from any phone.</p></li>
+          <li><span class="welcome-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10m6 10V4m6 16v-7m5 7H2" /></svg></span><h2>Replacement planning</h2><p>Know which units to replace next.</p></li>
+        </ul>
+      </main>
+      <footer>For authorized personnel only.</footer>
+    </section>
+    <!-- Login screen: the app stays hidden until a demo account is accepted. -->
+    <section id="loginScreen" class="login-screen hidden">
+      <div class="login-brand">
+        <div class="login-logo">
+          <span class="brandmark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.5 4 5.5v6c0 5 3.4 8.4 8 10 4.6-1.6 8-5 8-10v-6z" /><path d="M7.5 14v-2.2l1-.6 1-2.7h5l1 2.7 1 .6V14zM9 14v1.2m6-1.2v1.2" /></svg></span>
+          <span>Fleetwise<small>Fleet management</small></span>
+        </div>
+        <div class="login-pitch">
+          <h1>Every unit ready.<br />Every station connected.</h1>
+          <p>
+            Track vehicles, maintenance, repair costs, and replacement needs
+            across your stations.
+          </p>
+          <ul class="login-points">
+            <li>See which units are ready for duty</li>
+            <li>Submit and review maintenance reports</li>
+            <li>Plan service and vehicle replacement</li>
+          </ul>
+        </div>
+        <!-- Decorative patrol vehicle, drawn in code so it needs no image file. -->
+        <svg class="login-art" viewBox="0 0 600 200" aria-hidden="true">
+          <defs>
+            <radialGradient id="artRed"><stop stop-color="#ff5a5f" stop-opacity=".75" /><stop offset="1" stop-color="#ff5a5f" stop-opacity="0" /></radialGradient>
+            <radialGradient id="artBlue"><stop stop-color="#5aa9ff" stop-opacity=".8" /><stop offset="1" stop-color="#5aa9ff" stop-opacity="0" /></radialGradient>
+          </defs>
+          <circle class="art-glow" cx="266" cy="30" r="56" fill="url(#artRed)" />
+          <circle class="art-glow alt" cx="310" cy="30" r="56" fill="url(#artBlue)" />
+          <rect x="256" y="24" width="32" height="11" rx="4" fill="#ff5a5f" /><rect x="288" y="24" width="32" height="11" rx="4" fill="#5aa9ff" />
+          <path d="M64 158v-38q0-16 16-20l66-12 44-44q9-9 22-9h150q14 0 24 10l44 43 74 13q24 4 24 27v30z" fill="#e9f0fa" />
+          <path d="M168 88l32-32q5-5 12-5h62v37zM288 51h70q8 0 14 6l31 31H288z" fill="#17345f" />
+          <path d="M64 120h464v12H64z" fill="#1868fb" /><path d="M64 132h464v5H64z" fill="#16181d" />
+          <path d="M281 90v66M398 92l8 30v34" stroke="#b7c7dd" stroke-width="2" fill="none" />
+          <path d="M298 103h22m-74 0h22" stroke="#8fa5c2" stroke-width="4" stroke-linecap="round" />
+          <path d="M512 106l14 5v9h-18z" fill="#ffe9a8" /><path d="M64 108h10v12H64z" fill="#ff7a7a" />
+          <g fill="#0a1a33"><circle cx="152" cy="158" r="32" /><circle cx="440" cy="158" r="32" /></g>
+          <g fill="#9fb3cf"><circle cx="152" cy="158" r="15" /><circle cx="440" cy="158" r="15" /></g>
+          <path d="M0 191h600" stroke="#ffffff40" stroke-width="2" /><path d="M20 198h560" stroke="#ffffff80" stroke-width="2" stroke-dasharray="34 22" />
+        </svg>
+      </div>
+      <div class="login-aside">
+        <form id="loginForm" class="login-card">
+          <a class="login-back" href="#"><span aria-hidden="true">←</span> Back</a>
+          <div class="eyebrow">Fleet management portal</div>
+          <h2>Log in</h2>
+          <div class="login-tabs">
+            <button
+              class="login-tab active"
+              type="button"
+              data-login-role="admin"
+            >
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 3 5 5.500v6c0 4.5 3 7.5 7 9 4-1.5 7-4.5 7-9v-6z" /></svg>Administrator</button
+            ><button class="login-tab" type="button" data-login-role="station">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 21V8l8-5 8 5v13zM9.5 21v-6h5v6" /></svg>Station
+            </button>
+          </div>
+          <div class="login-fields">
+            <label
+              >Username<input
+                id="loginUsername"
+                autocomplete="username"
+                required
+                placeholder="Enter your username" /></label
+            >
+            <div class="login-password-field">
+              <label for="loginPassword">Password</label>
+              <div class="login-password-control">
+                <input id="loginPassword" type="password" autocomplete="current-password" required placeholder="Enter your password" />
+                <button id="loginPasswordToggle" type="button" aria-controls="loginPassword" aria-label="Show password">Show</button>
+              </div>
+            </div>
+            <label id="stationField" class="hidden"
+              >Station<select id="loginStation">
+                <option value="Central Office">Central Office</option>
+                <option value="Station 01">Station 01</option>
+                <option value="Station 02">Station 02</option>
+                <option value="Station 03">Station 03</option>
+                <option value="Station 04">Station 04</option>
+              </select></label
+            >
+          </div>
+          <div id="loginError" class="login-error" role="alert"></div>
+          <button class="btn primary login-submit">Log in</button>
+          <p class="login-authorized">For authorized personnel only.</p>
+          <!-- These shortcuts fill known demo credentials to avoid typing mistakes. -->
+          <div class="demo-shortcuts">
+            <span>Demo access</span>
+            <button type="button" data-demo-login="admin">Fill admin demo</button>
+            <button type="button" data-demo-login="station01">Fill Station 01 demo</button>
+          </div>
+        </form>
+      </div>
+    </section>
+    <!-- Main fleet app: hidden by JavaScript until login succeeds. -->
+    <div id="appShell" class="shell hidden">
+      <main class="main">
+        <header class="topbar">
+          <button id="navToggle" class="icon-btn nav-toggle" type="button" aria-label="Open menu" aria-controls="workspaceSidebar" aria-expanded="false">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
+          </button>
+          <div class="brand"><span class="brandmark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.5 4 5.5v6c0 5 3.4 8.4 8 10 4.6-1.6 8-5 8-10v-6z" /><path d="M7.5 14v-2.2l1-.6 1-2.7h5l1 2.7 1 .6V14zM9 14v1.2m6-1.2v1.2" /></svg></span><strong>Fleetwise</strong></div>
+          <div class="sidebar" id="workspaceSidebar">
+        <div class="brand"><span class="brandmark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.5 4 5.5v6c0 5 3.4 8.4 8 10 4.6-1.6 8-5 8-10v-6z" /><path d="M7.5 14v-2.2l1-.6 1-2.7h5l1 2.7 1 .6V14zM9 14v1.2m6-1.2v1.2" /></svg></span><strong>Fleetwise</strong></div>
+        <nav class="workspace-nav-links" aria-label="Workspace">
+        <div class="nav-label">Workspace</div>
+        <button class="nav-item active" data-nav="dashboard" title="Dashboard">
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+          >
+            <rect x="3" y="3" width="8" height="8" rx="1.5" />
+            <rect x="14" y="3" width="7" height="5" rx="1.5" />
+            <rect x="14" y="11" width="7" height="10" rx="1.5" />
+            <rect x="3" y="14" width="8" height="7" rx="1.5" /></svg
+          ><span>Dashboard</span></button
+        ><button class="nav-item" data-nav="vehicles">
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+          >
+            <path d="m4 16 2-7h12l2 7M3 16h18M6 16v2m12-2v2M7 12h10" />
+            <circle cx="7" cy="16" r="1.5" />
+            <circle cx="17" cy="16" r="1.5" /></svg
+          ><span id="fleetNavLabel">Fleet inventory</span></button
+        ><button class="nav-item station-only" data-nav="report" title="Create report">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M7 3.5h7l4 4V20H7z"/><path d="M14 3.5V8h4M12 11v6m-3-3h6"/></svg><span>Create report</span></button
+        ><button class="nav-item station-only" data-nav="reportHistory" title="Report history">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 4h14v16H5zM8 8h8M8 12h5M8 16h4"/><path d="M3 7V4h3"/></svg><span>Report history</span></button
+        ><button class="nav-item" data-nav="repairs" title="Repairs &amp; maintenance">
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+          >
+            <path
+              d="M14.5 6.5a5 5 0 0 0-6.6 6.6L3 18l3 3 4.9-4.9a5 5 0 0 0 6.6-6.6L14 13l-3-3z"
+            /></svg
+          ><span>Repairs & maintenance</span><span id="maintenanceScheduleBadge" class="nav-badge">0</span></button
+        ><button class="nav-item" data-nav="planning" title="Replacement planning">
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+          >
+            <rect x="3" y="4" width="18" height="17" rx="2" />
+            <path d="M16 2v4M8 2v4M3 9h18M8 13h3m-3 4h8" /></svg
+          ><span>Replacement planning</span
+          ><span id="planBadge" class="nav-badge">0</span>
+        </button>
+        <button class="nav-item admin-only" data-nav="stations" title="Stations &amp; reports"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-5h6v5M8 9h.01M12 9h.01M16 9h.01M8 12h.01M12 12h.01M16 12h.01"/></svg><span>Stations &amp; reports</span></button>
+        <button class="nav-item station-only" data-nav="feedback" title="Notifications"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg><span>Notifications</span></button>
+        </nav>
+          </div>
+          <div id="navBackdrop" class="nav-backdrop"></div>
+          <div class="workspace-account-actions">
+            <div class="action-pill"><button class="icon-btn" id="alertsBtn" title="Notifications" aria-label="Notifications">
+              <span class="ping hidden" id="notificationPing"></span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4" />
+              </svg>
+            </button><button class="icon-btn settings-quick" type="button" title="Settings" aria-label="Settings" onclick="document.getElementById('settingsBtn').click()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.2" /><path d="M10 3h4l.6 2.6 1.9 1.1 2.5-.8 2 3.4-1.9 1.8v2l1.9 1.8-2 3.4-2.5-.8-1.9 1.1L14 21h-4l-.6-2.4-1.9-1.1-2.5.8-2-3.4 1.9-1.8v-2L3 9.3l2-3.4 2.5.8 1.9-1.1z" /></svg></button></div>
+            <div class="profile-menu" id="profileMenu">
+              <button class="profile-menu-toggle" id="profileMenuToggle" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="profileMenuPanel">
+                <span class="avatar" id="profileAvatar">AD</span>
+                <span class="profile-menu-identity">
+                  <b id="profileName">Fleet Administrator</b>
+                  <small id="profileRole">Administrator</small>
+                </span>
+                <svg class="profile-menu-chevron" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                  <path d="m5 7.5 5 5 5-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </button>
+              <div class="profile-menu-panel" id="profileMenuPanel" role="menu" hidden>
+                <button class="profile-menu-item" id="settingsBtn" type="button" role="menuitem">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.2" /><path d="M10 3h4l.6 2.6 1.9 1.1 2.5-.8 2 3.4-1.9 1.8v2l1.9 1.8-2 3.4-2.5-.8-1.9 1.1L14 21h-4l-.6-2.4-1.9-1.1-2.5.8-2-3.4 1.9-1.8v-2L3 9.3l2-3.4 2.5.8 1.9-1.1z" /></svg>
+                  <span>Settings</span>
+                </button>
+                <button class="profile-menu-item signout-item" id="logoutBtn" type="button" role="menuitem">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                    <path d="M10 4H5v16h5M14 8l4 4-4 4m4-4H9" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                  <span>Log out</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </header>
+        <div class="content">
+          <div class="heading">
+            <div>
+              <div class="crumb"><span class="crumb-root">Fleet operations&nbsp; / &nbsp;</span><b id="crumbPage">Overview</b></div>
+              <h1 id="pageTitle">Fleet overview</h1>
+            </div>
+            <div class="heading-actions">
+            <div class="live"><span class="dot"></span> Changes saved here</div>
+            <button class="btn primary admin-only" id="addVehicleBtn">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+              >
+                <path d="M12 5v14M5 12h14" /></svg
+              >Add vehicle
+            </button>
+            </div>
+          </div>
+          <section class="metric-grid">
+            <article class="metric">
+              <div class="metric-head">
+                Registered vehicles
+                <span class="metric-icon"
+                  ><svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                  >
+                    <path d="m4 16 2-7h12l2 7M3 16h18M6 16v2m12-2v2" />
+                    <circle cx="7" cy="16" r="1.5" />
+                    <circle cx="17" cy="16" r="1.5" /></svg
+                ></span>
+              </div>
+              <div id="vehCount" class="metric-number">0</div>
+              <div class="metric-foot">Ready for duty: <b id="vehReady">0</b></div>
+            </article>
+            <article class="metric">
+              <div class="metric-head">
+                Registered motorcycles
+                <span class="metric-icon"
+                  ><svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                  >
+                    <circle cx="6" cy="17" r="3" />
+                    <circle cx="18" cy="17" r="3" />
+                    <path d="m6 17 4-7h4l4 7m-8-7-2-3H5m5 3 3 3h5" /></svg
+                ></span>
+              </div>
+              <div id="motoCount" class="metric-number">0</div>
+              <div class="metric-foot">Ready for duty: <b id="motoReady">0</b></div>
+            </article>
+            <article class="metric">
+              <div class="metric-head">
+                Repair spend this year
+                <span class="metric-icon"
+                  ><svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                  >
+                    <path d="M8 20V4h5a4.5 4.5 0 0 1 0 9H8M5 7.5h14M5 10h14" /></svg
+                ></span>
+              </div>
+              <div id="spendCount" class="metric-number">₱0</div>
+              <div class="metric-foot">
+                This month: <b id="spendMonth">₱0</b>
+              </div>
+            </article>
+            <article class="metric">
+              <div class="metric-head">
+                Replacement watchlist
+                <span
+                  class="metric-icon"
+                  style="background: var(--amberbg); color: var(--amber)"
+                  ><svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                  >
+                    <path d="M12 3 2.8 19h18.4L12 3zM12 9v4m0 3h.01" /></svg
+                ></span>
+              </div>
+              <div id="watchCount" class="metric-number">0</div>
+              <div class="metric-foot">
+                Based on age &amp; repair spend
+              </div>
+            </article>
+          </section>
+          <section class="overview">
+            <article class="panel">
+              <div class="panel-head">
+                <div>
+                  <div class="panel-title">Repair cost overview</div>
+                </div>
+                <select class="filter" id="costPeriod" aria-label="Months shown in the repair cost chart">
+                  <option value="6">Last 6 months</option>
+                  <option value="8" selected>Last 8 months</option>
+                  <option value="12">Last 12 months</option>
+                </select>
+              </div>
+              <div id="costChart" class="cost-chart"></div>
+            </article>
+            <article class="panel">
+              <div class="panel-head"><div><div class="panel-title">Fleet readiness</div></div></div>
+              <div class="gauge">
+                <svg id="readyGauge" viewBox="0 0 300 158" aria-hidden="true"></svg>
+                <div class="gauge-value"><b id="readyPercent">—</b><span>Ready for duty</span></div>
+              </div>
+              <div class="gauge-tiles">
+                <div><small>Serviceable</small><b id="readyCount">0</b><span id="readyShare"></span></div>
+                <div class="not-ready"><small>Unserviceable</small><b id="notReadyCount">0</b><span id="notReadyShare"></span></div>
+              </div>
+            </article>
+            <article class="panel">
+              <div class="panel-head">
+                <div>
+                  <div class="panel-title">Needs attention</div>
+                </div>
+                <button class="small-link" data-nav="planning">
+                  View planning →
+                </button>
+              </div>
+              <div class="alert-list" id="alertList"></div>
+            </article>
+            <article class="panel">
+              <div class="panel-head"><div><div class="panel-title">Fleet register</div></div></div>
+              <div class="allocation">
+                <div class="alloc-row">
+                  <div class="alloc-label">Vehicles</div>
+                  <div class="progress"><span id="vehicleMixBar" style="width: 0%"></span></div>
+                  <div class="alloc-val" id="vehicleRegisterCount"><b>0</b> registered</div>
+                </div>
+                <div class="alloc-row">
+                  <div class="alloc-label">Motorcycles</div>
+                  <div class="progress orange">
+                    <span id="motorcycleMixBar" style="width: 0%"></span>
+                  </div>
+                  <div class="alloc-val" id="motorcycleRegisterCount"><b>0</b> registered</div>
+                </div>
+                <div class="alloc-foot">
+                  <span id="registerSummaryNote">No fleet records have been entered yet.</span>
+                </div>
+              </div>
+            </article>
+          </section>
+          <!-- Admin station report: station summaries, vehicles and repair reports. -->
+          <section id="stationsPanel" class="panel hidden role-panel">
+            <div id="stationReportList" class="role-panel-body"></div>
+            <div class="report-builder admin-only">
+              <div class="report-heading"><h3>Automated report drafts</h3><p>Review each draft before official use.</p></div>
+              <div class="report-controls"><label>Report month<input id="reportMonth" type="month"></label><label>Station<select id="reportTargetStation"></select></label><button id="makeMonthlyReport" class="btn secondary">Generate monthly report</button><button id="makeStationReport" class="btn primary">Generate station summary</button></div>
+              <div id="generatedReports" class="generated-reports"></div>
+            </div>
+          </section>
+          <!-- Admin-only page opened when a station is selected. -->
+          <section id="stationDetailsPanel" class="panel hidden admin-only role-panel">
+            <div class="station-details-header">
+              <button type="button" class="btn secondary" onclick="nav('stations')">← Back to stations</button>
+              <div class="station-details-heading"><div class="panel-title" id="stationDetailsTitle">Station details</div><div class="panel-sub" id="stationDetailsSummary"></div></div>
+              <div id="stationDetailsRequestAction"></div>
+            </div>
+            <div class="station-details-layout">
+              <nav class="station-feature-menu" aria-label="Station features">
+                <button type="button" class="station-feature-button active" data-station-feature="vehicles" aria-controls="stationVehiclesSection" aria-pressed="true" onclick="setStationFeature('vehicles')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M3 16V9l2-5h14l2 5v7M3 10h18M5 16v4M19 16v4M6 13h2M16 13h2"/></svg><span>Vehicles</span></button>
+                <button type="button" class="station-feature-button" data-station-feature="reports" aria-controls="stationReportsSection" aria-pressed="false" onclick="setStationFeature('reports')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M6 3h9l4 4v14H6ZM14 3v5h5M9 12h7M9 16h7"/></svg><span>Reports</span></button>
+                <button type="button" class="station-feature-button" data-station-feature="requests" aria-controls="stationDetailsReportRequest" aria-pressed="false" onclick="setStationFeature('requests')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M8 4H5v17h14V4h-3M8 2h8v5H8ZM8 11h8M8 15h5"/></svg><span>Report requests</span></button>
+              </nav>
+              <div class="station-details-content">
+                <section id="stationVehiclesSection" class="station-detail-section" data-station-section="vehicles"><h3>Assigned vehicles</h3><div id="stationDetailsVehicles"></div></section>
+                <section id="stationReportsSection" class="station-detail-section hidden" data-station-section="reports"><div class="station-repair-history-head"><h3>Repair history</h3><label>Vehicle<select id="stationDetailsRepairVehicleFilter" aria-label="Filter repair history by vehicle"><option value="">All station vehicles</option></select></label></div><div id="stationDetailsRepairs"></div></section>
+                <section id="stationDetailsReportRequest" class="station-detail-section hidden" data-station-section="requests"></section>
+              </div>
+            </div>
+          </section>
+          <!-- Admin notification center for station reports and unread messages. -->
+          <section id="adminNotificationsPanel" class="panel hidden admin-only role-panel">
+            <div class="panel-head"><div><div class="panel-title">Notifications</div></div></div>
+            <div id="adminNotificationsList" class="role-panel-body"></div>
+          </section>
+          <!-- Station-only panel: notifications authored by fleet administrators. -->
+          <section id="feedbackPanel" class="panel hidden role-panel station-only">
+            <div class="panel-head"><div><div class="panel-title">Notifications from fleet administration</div></div></div>
+            <div id="stationFeedbackList" class="role-panel-body"></div>
+          </section>
+          <!-- Station view follows the mobile reference: overdue alert, quick report, filters, car cards. -->
+          <section id="stationCarsPanel" class="panel hidden station-only">
+            <div class="panel-head"><div><div class="panel-title">My station vehicles</div></div></div>
+            <div id="stationOverdueNotice" class="overdue-notice"></div>
+            <div class="station-car-tools"><input id="stationCarSearch" placeholder="Search plate or model…"><div class="station-filters"><button class="station-filter active" data-car-filter="all">All</button><button class="station-filter" data-car-filter="overdue">Overdue</button><button class="station-filter" data-car-filter="repair">Unserviceable</button></div></div>
+            <div id="stationCarList" class="station-car-list"></div>
+          </section>
+          <section id="stationCreatePanel" class="panel hidden station-only">
+            <div class="panel-head"><div><div class="panel-title">Create maintenance report</div></div></div>
+            <div id="stationReportRequests" class="station-request-list hidden"></div>
+            <div class="station-report-start"><label for="reportCarSelect">Car</label><select id="reportCarSelect"></select><button id="startMaintenanceReport" class="btn primary">＋ Start report</button></div>
+          </section>
+          <section id="stationHistoryPanel" class="panel hidden role-panel station-only">
+            <div class="panel-head station-history-head">
+              <div><div class="panel-title">Report history</div><div class="panel-sub" id="stationHistorySummary" aria-live="polite"></div></div>
+              <label class="station-history-date-filter" for="stationHistoryDateFilter">Report date
+                <select id="stationHistoryDateFilter">
+                  <option value="all">All dates</option>
+                  <option value="today">Today</option>
+                  <option value="yesterday">Yesterday</option>
+                  <option value="this-week">This week</option>
+                  <option value="last-week">Last week</option>
+                  <option value="this-month">This month</option>
+                  <option value="last-month">Last month</option>
+                  <option value="this-year">This year</option>
+                </select>
+              </label>
+            </div>
+            <div id="stationReportHistory" class="role-panel-body"></div>
+          </section>
+          <!-- Recurring preventive maintenance intervals shared by admins and station staff. -->
+          <section id="maintenanceSchedulePanel" class="panel hidden role-panel maintenance-schedule-panel">
+            <div class="panel-head">
+              <div>
+                <div class="panel-title">Preventive maintenance schedule</div>
+              </div>
+              <span id="maintenanceScheduleSummary" class="tag neutral">0 schedules</span>
+            </div>
+            <form id="maintenanceScheduleForm" class="schedule-create admin-only">
+              <h3>Create service interval</h3>
+              <div class="schedule-form-grid">
+                <label>Station<select id="scheduleStation" required><option value="">Choose a station</option></select></label>
+                <label>Vehicle<select id="scheduleVehicle" required disabled><option value="">Choose a station first</option></select><small id="scheduleOdometerReference" class="schedule-odometer-reference" aria-live="polite"></small></label>
+                <label>Service item<input id="scheduleServiceName" required maxlength="80" placeholder="e.g. Oil and filter change"></label>
+                <label>Interval based on<select id="scheduleIntervalType"><option value="date">Date</option><option value="odometer">Odometer</option></select></label>
+                <div id="scheduleDateFields" class="schedule-interval-fields">
+                  <label>Next due date<input id="scheduleNextDueDate" type="date" required></label>
+                  <label>Repeat every (days)<input id="scheduleIntervalDays" type="number" min="1" step="1" required placeholder="e.g. 180"></label>
+                </div>
+                <div id="scheduleOdometerFields" class="schedule-interval-fields hidden">
+                  <label>Next due odometer (km)<input id="scheduleNextDueOdometer" type="number" min="0" step="1" placeholder="e.g. 10000"></label>
+                  <label>Repeat every (km)<input id="scheduleIntervalKm" type="number" min="1" step="1" placeholder="e.g. 5000"></label>
+                </div>
+              </div>
+              <div class="schedule-create-actions"><small id="scheduleFormHint"></small><div><button type="button" id="cancelScheduleEdit" class="btn secondary hidden">Cancel edit</button><button type="submit" id="maintenanceScheduleSubmit" class="btn primary">＋ Add schedule</button></div></div>
+            </form>
+            <div class="schedule-list-section">
+              <div class="schedule-filter-bar" role="group" aria-label="Filter maintenance schedules">
+                <label class="schedule-station-filter-label">Station<select id="maintenanceScheduleStationFilter" aria-label="Filter schedules by station"></select></label>
+                <label class="schedule-station-filter-label">Vehicle<select id="maintenanceScheduleVehicleFilter" aria-label="Filter schedules by vehicle"></select></label>
+                <button class="schedule-filter active" type="button" data-schedule-filter="all">All schedules</button>
+                <button class="schedule-filter" type="button" data-schedule-filter="due">Due soon</button>
+                <button class="schedule-filter" type="button" data-schedule-filter="overdue">Overdue</button>
+                <button class="schedule-filter" type="button" data-schedule-filter="completed">Completed</button>
+              </div>
+              <div id="maintenanceScheduleList" class="maintenance-schedule-list"></div>
+            </div>
+            <section id="maintenanceRecentHistory" class="schedule-history-section">
+              <div class="schedule-section-heading"><h3>Recently completed</h3></div>
+              <div id="maintenanceScheduleHistory" class="maintenance-schedule-history"></div>
+            </section>
+          </section>
+          <!-- Administrator-only, explainable pilot for maintenance risk and outcome tracking. -->
+          <section id="predictiveMaintenancePanel" class="panel hidden admin-only predictive-panel">
+            <div class="panel-head">
+              <div>
+                <div class="panel-title">Predictive maintenance pilot</div>
+              </div>
+              <span class="tag neutral">Pilot estimate</span>
+            </div>
+            <div id="predictiveMaintenanceContent" class="predictive-content"></div>
+          </section>
+          <section class="panel table-panel" id="inventorySection">
+            <div class="table-top">
+              <div>
+                <div class="panel-title" id="tableTitle">Fleet inventory</div>
+              </div>
+              <div class="tools">
+                <div class="search">
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                  >
+                    <circle cx="11" cy="11" r="7" />
+                    <path d="m16 16 4 4" /></svg
+                  ><input
+                    id="searchInput"
+                    placeholder="Search fleet…"
+                    aria-label="Search inventory"
+                  />
+                </div>
+                <select class="filter admin-only" id="fleetStationFilter" aria-label="Filter inventory by station">
+                  <option value="">All stations</option>
+                </select>
+                <select class="filter" id="typeFilter">
+                  <option value="all">All types</option>
+                  <option value="Vehicle">Vehicles</option>
+                  <option value="Motorcycle">Motorcycles</option></select
+                ><select class="filter" id="statusFilter">
+                  <option value="all">All statuses</option>
+                  <option value="Active">Serviceable</option>
+                  <option value="Maintenance">Unserviceable</option>
+                  <option value="Disposed">Disposed</option>
+                </select>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Asset</th>
+                    <th>Type</th>
+                    <th>Station</th>
+                    <th>Acquired</th>
+                    <th>Useful life</th>
+                    <th><label class="repair-period-label">Repairs <select id="repairPeriodFilter" aria-label="Repair cost period"><option value="ytd" selected>Year to date</option><option value="month">This month</option><option value="year">Past year</option><option value="all">All time</option></select></label></th>
+                    <th>Last report</th>
+                    <th>Status</th>
+                    <th></th>
+                  </tr>
+                </thead>
+                <tbody id="fleetBody"></tbody>
+              </table>
+            </div>
+            <div class="table-foot">
+              <span id="recordCount"
+                >No asset records have been entered yet</span
+              >
+            </div>
+          </section>
+        </div>
+      </main>
+      <div id="adminChatWidget" class="admin-only station-inbox-widget">
+        <section id="adminChatPanel" class="station-chat hidden" aria-labelledby="adminChatTitle">
+          <div class="station-chat-header">
+            <h3 id="adminChatTitle">Station messages</h3>
+            <button id="adminChatClose" class="btn secondary station-inbox-close" type="button" aria-label="Close messages">×</button>
+          </div>
+          <label class="admin-chat-recipient">Station <select id="adminChatStation"></select></label>
+          <div id="stationDetailsMessages" class="station-chat-history" role="log" aria-label="Message history" tabindex="0"></div>
+          <form id="stationChatForm" class="station-chat-composer hidden">
+            <textarea id="stationChatInput" rows="1" maxlength="2000" required aria-label="Message to station" placeholder="Write a message…"></textarea>
+            <button type="submit" class="btn primary">Send</button>
+          </form>
+        </section>
+        <button id="adminChatToggle" class="btn primary station-inbox-launcher" type="button" aria-controls="adminChatPanel" aria-expanded="false" aria-label="Station messages">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M21 11a8 8 0 0 1-8 8H7l-4 3V11a9 9 0 0 1 18 0Z"/></svg>
+          <span id="adminChatBadge" class="station-inbox-launcher-badge hidden" aria-hidden="true"></span>
+        </button>
+      </div>
+      <div id="stationInboxWidget" class="station-only station-inbox-widget">
+      <section id="stationInboxPanel" class="station-chat hidden" aria-labelledby="stationInboxTitle">
+        <div class="station-chat-header">
+          <span class="station-chat-avatar" aria-hidden="true">AD</span>
+          <h3 id="stationInboxTitle">Fleet Administrator</h3>
+            <button id="stationInboxClose" class="btn secondary station-inbox-close" type="button" aria-label="Close messages">×</button>
+        </div>
+        <div id="stationInboxHistory" class="station-chat-history" role="log" aria-label="Message history" tabindex="0"></div>
+        <form id="stationInboxForm" class="station-chat-composer station-inbox-composer">
+          <div id="stationInboxQuote" class="station-inbox-quote hidden">
+            <div><b>Replying to Fleet Administrator</b><p id="stationInboxQuoteText"></p></div>
+            <button id="stationInboxClearQuote" type="button" class="btn secondary" aria-label="Remove reply quote">×</button>
+          </div>
+          <div class="station-inbox-send-row">
+            <textarea id="stationInboxInput" rows="1" maxlength="2000" required disabled aria-label="Reply to Fleet Administrator" placeholder="Write a reply…"></textarea>
+            <button id="stationInboxSend" type="submit" class="btn primary" disabled>Send</button>
+          </div>
+        </form>
+      </section>
+        <button id="stationInboxToggle" class="btn primary station-inbox-launcher" type="button" aria-controls="stationInboxPanel" aria-expanded="false" aria-label="Messages">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M21 11a8 8 0 0 1-8 8H7l-4 3V11a9 9 0 0 1 18 0Z"/></svg>
+          <span id="stationInboxBadge" class="station-inbox-launcher-badge hidden" aria-hidden="true"></span>
+        </button>
+      </div>
+    </div>
+    <div id="modalRoot"></div>
+    <div id="toastRoot" role="status"></div>
+    <!-- Clear the requested local demo records once, before either script loads them. -->
+    <script src="reset-local-demo.js"></script>
+    <!-- Load sign-in first; the dashboard code cannot block account selection. -->
+    <!-- Tesseract.js performs photo OCR locally in the browser after loading its OCR assets. -->
+    <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js" defer></script>
+    <script src="sync.js" defer></script>
+    <script src="auth.js" defer></script>
+    <script src="damage-ai.js" defer></script>
+    <script src="app.js" defer></script>
+  </body>
+</html>
+

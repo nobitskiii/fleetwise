@@ -1,0 +1,16 @@
+# Tells Render how to run Fleetwise. Passwords are typed into Render, never saved here.
+services:
+  - type: web
+    name: fleetwise
+    runtime: node
+    plan: free
+    rootDir: fleetwise
+    buildCommand: npm ci
+    startCommand: npm start
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: DATABASE_URL
+        sync: false
+      - key: ADMIN_PASSWORD
+        sync: false

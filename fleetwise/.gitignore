@@ -1,0 +1,13 @@
+# Installed packages can be restored from package-lock.json.
+node_modules/
+
+# Keep private settings and passwords out of shared source code.
+.env
+.env.*
+!.env.example
+
+# Ignore npm diagnostic logs.
+npm-debug.log*
+
+# Records saved by the server on this computer.
+backend/data/
