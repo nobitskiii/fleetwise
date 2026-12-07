@@ -269,6 +269,46 @@ function findPossibleDuplicateForecasts(predictions) {
   });
   return { duplicateIds, extraCount };
 }
+// Compare each month's repair cost with the same month last year.
+function costTrendChart() {
+  const today = new Date();
+  const year = today.getFullYear();
+  const monthly = (y, count) => Array.from({ length: count }, (_, i) => {
+    const key = `${y}-${String(i + 1).padStart(2, "0")}`;
+    return state.repairs.filter((r) => String(r.date || "").startsWith(key)).reduce((sum, r) => sum + Number(r.cost || 0), 0);
+  });
+  // This year's line stops at the current month.
+  const now = monthly(year, today.getMonth() + 1), before = monthly(year - 1, 12);
+  const legend = `<div class="trend-legend"><span><i></i>${year}</span><span><i class="before"></i>${year - 1}</span></div>`;
+  const head = `<div class="plan-chart-head"><h3>Repair cost by month</h3>${legend}</div>`;
+  if (![...now, ...before].some(Boolean)) return `<section class="plan-chart">${head}<p class="cost-empty">No repairs logged yet.</p></section>`;
+  const top = costStep(Math.max(...now, ...before)) * 4;
+  const x = (i) => i * 100 + 50, y = (value) => 100 - (value / top) * 100;
+  const line = (values) => values.map((value, i) => (i ? `C${x(i) - 50} ${y(values[i - 1])} ${x(i) - 50} ${y(value)} ${x(i)} ${y(value)}` : `M${x(0)} ${y(value)}`)).join("");
+  const ticks = [0, 1, 2, 3, 4].map((i) => `<div class="cost-tick" aria-hidden="true" style="bottom:calc(28px + (100% - 28px) * ${i / 4})"><span>${compactMoney((top / 4) * i)}</span></div>`).join("");
+  const area = `${line(now)}V100H${x(0)}Z`;
+  const columns = before.map((old, i) => {
+    const date = new Date(year, i, 1);
+    const name = date.toLocaleDateString("en-PH", { month: "long" });
+    const current = i < now.length ? money(now[i]) : "—";
+    const dot = (value, kind) => `<span class="trend-dot ${kind}" style="bottom:${(value / top) * 100}%"></span>`;
+    const side = i < 4 ? " tip-right" : i > 7 ? " tip-left" : "";
+    return `<button type="button" class="trend-col${side}" aria-label="${name}: ${year} ${current}, ${year - 1} ${money(old)}"><span class="trend-plot">${dot(old, "before")}${i < now.length ? dot(now[i], "") : ""}</span><span class="cost-tip"><b>${name}</b><span>${year} <b>${current}</b></span><span>${year - 1} <b>${money(old)}</b></span></span><span class="trend-month">${date.toLocaleDateString("en-PH", { month: "short" })}</span></button>`;
+  }).join("");
+  return `<section class="plan-chart">${head}<div class="trend-chart">${ticks}<svg viewBox="0 0 1200 100" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="trendFade" x1="0" x2="0" y1="0" y2="1"><stop class="trend-fade-top" /><stop class="trend-fade-end" offset="1" /></linearGradient></defs><path d="${area}" fill="url(#trendFade)" /><path class="trend-line before" d="${line(before)}" /><path class="trend-line" d="${line(now)}" /></svg><div class="trend-cols">${columns}</div></div></section>`;
+}
+// Show which vehicles have repairs close to the price of a new one.
+function replacementCostChart(vehicles) {
+  const rows = vehicles.filter(({ vehicle }) => Number(vehicle.replacementCost) > 0)
+    .map(({ vehicle, forecast }) => ({ name: vehicle.name || vehicle.plate || "Vehicle", share: (forecast.recentSpend / Number(vehicle.replacementCost)) * 100, spend: forecast.recentSpend, cost: vehicle.replacementCost }))
+    .sort((a, b) => b.share - a.share).slice(0, 6);
+  const top = Math.max(100, ...rows.map((row) => row.share));
+  const bars = rows.map((row) => {
+    const over = row.share >= 75;
+    return `<li class="${over ? "over" : ""}" title="${money(row.spend)} of ${money(row.cost)}"><span class="limit-name">${esc(row.name)}</span><span class="limit-track" style="--limit:${(75 / top) * 100}%"><span style="width:${(row.share / top) * 100}%"></span></span><span class="limit-value">${Math.round(row.share)}%${over ? "<small>Over limit</small>" : ""}</span></li>`;
+  }).join("");
+  return `<section class="plan-chart"><div class="plan-chart-head"><h3>Repair cost vs. replacement</h3><div class="trend-legend"><span><i class="limit"></i>75% limit</span></div></div>${rows.length ? `<ul class="limit-list">${bars}</ul>` : '<p class="cost-empty">Add a replacement cost to a vehicle first.</p>'}</section>`;
+}
 // Show explainable estimates and let an administrator record forecast outcomes.
 function renderPredictiveMaintenance() {
   const root = document.getElementById("predictiveMaintenanceContent");
@@ -322,7 +362,7 @@ function renderPredictiveMaintenance() {
   const duplicateNotice = duplicateReview.extraCount
     ? `<div class="prediction-duplicate-notice"><b>${duplicateReview.extraCount} possible duplicate forecast record(s)</b><span>Matching vehicle, date, score, and signals were found. Existing history is preserved; remove only entries you confirm are duplicates.</span></div>`
     : "";
-  root.innerHTML = `<div class="prediction-disclaimer"><b>Early-warning pilot</b> · Rule-based estimates from useful life, repairs and status. Not a guaranteed prediction.</div><div class="forecast-workspace"><div class="prediction-metrics"><button type="button" class="forecast-summary-tab" data-forecast-view="all"><small>Forecast records</small><span class="forecast-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3.5h7l4 4V20H7zM14 3.5V8h4M10 12h5m-5 4h5"/></svg></span><b>${predictions.length}</b></button><button type="button" class="forecast-summary-tab" data-forecast-view="pending"><small>Awaiting review</small><span class="forecast-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg></span><b>${unresolved}</b>${overdueReviews ? `<span class="prediction-metric-note">${overdueReviews} overdue</span>` : ""}</button><button type="button" class="forecast-summary-tab" data-forecast-view="issue-found"><small>Issue found</small><span class="forecast-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5 2.8 19.5h18.4zM12 10v4m0 2.5h.01"/></svg></span><b>${issueFound}</b></button><button type="button" class="forecast-summary-tab" data-forecast-view="no-issue-found"><small>No issue found</small><span class="forecast-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="m8 12.5 2.7 2.500L16 9.5"/></svg></span><b>${noIssueFound}</b></button></div><div class="forecast-workspace-content">${duplicateNotice}<h3 class="forecast-heading">Vehicle estimates</h3>${vehicles.length ? `<div class="table-panel estimate-table"><table><thead><tr><th>Vehicle</th><th>Station</th><th>Priority (of 100)</th><th>Reason</th><th>Repairs</th><th>Repair cost</th><th>Suggested action</th><th><span class="sr-only">Record</span></th></tr></thead><tbody>${vehicleRows}</tbody></table></div><p class="estimate-note">Repairs and costs are from the past 12 months.</p>` : vehicleRows}<section id="forecastOutcomeResults" class="prediction-history" tabindex="-1"><div class="prediction-history-head"><h3>Forecast outcome tracking</h3></div>${history}</section></div></div>`;
+  root.innerHTML = `<div class="prediction-disclaimer"><b>Early-warning pilot</b> · Rule-based estimates from useful life, repairs and status. Not a guaranteed prediction.</div><div class="forecast-workspace"><div class="prediction-metrics"><button type="button" class="forecast-summary-tab" data-forecast-view="all"><small>Forecast records</small><span class="forecast-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3.5h7l4 4V20H7zM14 3.5V8h4M10 12h5m-5 4h5"/></svg></span><b>${predictions.length}</b></button><button type="button" class="forecast-summary-tab" data-forecast-view="pending"><small>Awaiting review</small><span class="forecast-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg></span><b>${unresolved}</b>${overdueReviews ? `<span class="prediction-metric-note">${overdueReviews} overdue</span>` : ""}</button><button type="button" class="forecast-summary-tab" data-forecast-view="issue-found"><small>Issue found</small><span class="forecast-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5 2.8 19.5h18.4zM12 10v4m0 2.5h.01"/></svg></span><b>${issueFound}</b></button><button type="button" class="forecast-summary-tab" data-forecast-view="no-issue-found"><small>No issue found</small><span class="forecast-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="m8 12.5 2.7 2.500L16 9.5"/></svg></span><b>${noIssueFound}</b></button></div><div class="forecast-workspace-content">${vehicles.length ? `<div class="plan-charts">${costTrendChart()}${replacementCostChart(vehicles)}</div>` : ""}${duplicateNotice}<h3 class="forecast-heading">Vehicle estimates</h3>${vehicles.length ? `<div class="table-panel estimate-table"><table><thead><tr><th>Vehicle</th><th>Station</th><th>Priority (of 100)</th><th>Reason</th><th>Repairs</th><th>Repair cost</th><th>Suggested action</th><th><span class="sr-only">Record</span></th></tr></thead><tbody>${vehicleRows}</tbody></table></div><p class="estimate-note">Repairs and costs are from the past 12 months.</p>` : vehicleRows}<section id="forecastOutcomeResults" class="prediction-history" tabindex="-1"><div class="prediction-history-head"><h3>Forecast outcome tracking</h3></div>${history}</section></div></div>`;
   root.querySelectorAll("[data-forecast-view]").forEach((button) => {
     const selected = button.dataset.forecastView === forecastHistoryFilter;
     button.classList.toggle("active", selected);
@@ -833,6 +873,15 @@ function renderReadinessGauge(ready, notReady) {
   document.getElementById("notReadyShare").textContent = share(notReady);
 }
 // One bar per month of logged repair cost, ending with the current month.
+// Split a chart into four tidy steps so its labels are easy to read.
+function costStep(highest) {
+  highest = Math.max(highest, 4);
+  const unit = 10 ** Math.floor(Math.log10(highest / 4));
+  return unit * [1, 2, 2.5, 5, 10].find((n) => n * unit * 4 >= highest);
+}
+function compactMoney(n) {
+  return "₱" + n.toLocaleString("en-PH", { notation: "compact", maximumFractionDigits: 1 });
+}
 let selectedCostMonth = "";
 function renderCostChart(repairs) {
   const chart = document.getElementById("costChart");
@@ -850,12 +899,8 @@ function renderCostChart(repairs) {
     return;
   }
   if (!months.some((m) => m.key === selectedCostMonth)) selectedCostMonth = months.reduce((top, m) => (m.cost >= top.cost ? m : top)).key;
-  // Round the scale up to a tidy step so the labels are easy to read.
-  const highest = Math.max(...months.map((m) => m.cost), 1);
-  const unit = 10 ** Math.floor(Math.log10(highest / 4));
-  const step = unit * [1, 2, 2.5, 5, 10].find((n) => n * unit * 4 >= highest);
-  const compact = (n) => "₱" + n.toLocaleString("en-PH", { notation: "compact", maximumFractionDigits: 1 });
-  const ticks = [0, 1, 2, 3, 4].map((i) => `<div class="cost-tick" aria-hidden="true" style="bottom:calc(32px + (100% - 32px) * ${i / 4})"><span>${compact(step * i)}</span></div>`).join("");
+  const step = costStep(Math.max(...months.map((m) => m.cost)));
+  const ticks = [0, 1, 2, 3, 4].map((i) => `<div class="cost-tick" aria-hidden="true" style="bottom:calc(32px + (100% - 32px) * ${i / 4})"><span>${compactMoney(step * i)}</span></div>`).join("");
   chart.innerHTML = ticks + months.map((m, i) => {
     const height = (m.cost / (step * 4)) * 100;
     const name = m.date.toLocaleDateString("en-PH", { month: "long", year: "numeric" });

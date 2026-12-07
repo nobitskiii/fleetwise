@@ -2398,3 +2398,52 @@ p.estimate-note { margin-top: 10px; }
   .estimate-table td.estimate-reason { grid-column: 1 / -1; max-width: none; }
 }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+/* ---- Replacement planning graphs ---- */
+.plan-charts { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 12px; margin-top: 12px; }
+.plan-chart { min-width: 0; padding: 18px; border: 1px solid var(--line); border-radius: var(--radius); }
+.plan-chart-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 16px; margin-bottom: 18px; }
+.plan-chart h3 { margin: 0; font-size: 16px; font-weight: 600; }
+.trend-legend { display: flex; gap: 16px; color: var(--muted); font-size: 13px; }
+.trend-legend span { display: flex; align-items: center; gap: 7px; }
+.trend-legend i { width: 20px; border-top: 2px solid var(--brand); }
+.trend-legend i.before { border-top: 2px dashed var(--muted); }
+.trend-legend i.limit { width: 0; height: 14px; border: 0; border-left: 2px solid var(--ink); }
+.trend-chart { position: relative; height: 240px; margin-left: 48px; }
+.trend-chart svg { position: absolute; inset: 0 0 28px; width: 100%; height: calc(100% - 28px); overflow: visible; }
+.trend-fade-top { stop-color: var(--brand); stop-opacity: .22; }
+.trend-fade-end { stop-color: var(--brand); stop-opacity: 0; }
+.trend-line { fill: none; stroke: var(--brand); stroke-width: 2px; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+.trend-line.before { stroke: var(--muted); stroke-dasharray: 5 5; }
+.trend-cols { position: absolute; inset: 0; display: flex; }
+.trend-col { position: relative; flex: 1; min-width: 0; padding: 0; border: 0; background: none; color: var(--ink); font: inherit; }
+.trend-plot { position: absolute; inset: 0 0 28px; }
+.trend-month { position: absolute; inset: auto 0 0; color: var(--muted); font-size: 12px; text-align: center; }
+.trend-dot { position: absolute; left: calc(50% - 5px); display: none; width: 10px; height: 10px; margin-bottom: -5px; border: 2px solid var(--surface); border-radius: 50%; background: var(--brand); }
+.trend-dot.before { background: var(--muted); }
+.trend-col:is(:hover, :focus) { z-index: 2; }
+.trend-col:is(:hover, :focus) .trend-plot::before { content: ""; position: absolute; inset: 0 auto 0 50%; border-left: 1px solid var(--line); }
+.trend-col:is(:hover, :focus) .trend-dot { display: block; }
+.trend-col:is(:hover, :focus) .cost-tip { display: grid; gap: 7px; }
+.trend-cols:hover .trend-col:focus:not(:hover) :is(.cost-tip, .trend-dot, .trend-plot::before) { display: none; }
+.trend-col .cost-tip { top: 0; bottom: auto; pointer-events: none; }
+.trend-col .cost-tip > span:nth-of-type(1)::before { background: var(--brand); }
+.trend-col .cost-tip > span:nth-of-type(2)::before { background: var(--muted); }
+.trend-col.tip-right .cost-tip { left: 100%; transform: none; }
+.trend-col.tip-left .cost-tip { left: auto; right: 100%; transform: none; }
+.trend-col:focus-visible { outline: 2px solid var(--brand); border-radius: 8px; }
+.limit-list { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.limit-list li { display: grid; grid-template-columns: minmax(0, 7.5rem) minmax(0, 1fr) 4.5rem; align-items: center; gap: 12px; min-height: 36px; font-size: 13px; }
+.limit-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.limit-track { position: relative; height: 12px; border-radius: 4px; background: var(--surface-soft); }
+.limit-track span { display: block; height: 100%; border-radius: 0 4px 4px 0; background: var(--brand); }
+.limit-track::after { content: ""; position: absolute; top: -4px; bottom: -4px; left: var(--limit); width: 2px; background: var(--ink); }
+.limit-list .over .limit-track span { background: #cc6256; }
+.limit-value { font-weight: 600; font-variant-numeric: tabular-nums; text-align: right; }
+.limit-value small { display: block; color: var(--red); font-size: 12px; font-weight: 500; }
+@media (max-width: 900px) { .plan-charts { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 560px) {
+  .plan-chart { padding: 14px; }
+  .trend-col:nth-child(even) .trend-month { display: none; }
+  .limit-list li { grid-template-columns: minmax(0, 6rem) minmax(0, 1fr) 4rem; gap: 8px; }
+}
