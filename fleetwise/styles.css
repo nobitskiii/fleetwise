@@ -2382,3 +2382,19 @@ select {
 @media (max-height: 520px) and (min-width: 520px) {
   .station-inbox-widget > .station-chat.station-chat { position: fixed; right: calc(82px + env(safe-area-inset-right)); bottom: 12px; margin: 0; max-height: calc(100dvh - 98px); }
 }
+
+/* ---- Vehicle estimates table ---- */
+.estimate-table table { font-variant-numeric: tabular-nums; }
+.estimate-score { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-width: 110px; }
+.estimate-score b { font-weight: 600; }
+.estimate-table .prediction-meter { margin-top: 8px; }
+.estimate-table .prediction-pending { white-space: nowrap; }
+.estimate-reason { max-width: 260px; }
+.estimate-reason span { display: block; }
+.estimate-note { display: block; margin: 3px 0 0; color: var(--muted); font-size: 12px; }
+p.estimate-note { margin-top: 10px; }
+@container (max-width: 860px) {
+  .estimate-table tbody { padding: 0 !important; }
+  .estimate-table td.estimate-reason { grid-column: 1 / -1; max-width: none; }
+}
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
