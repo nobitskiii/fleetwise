@@ -1397,6 +1397,11 @@ function messageSelectedStation() {
   document.getElementById("stationChatInput").focus({ preventScroll: true });
 }
 
+// Only one chat box is open at a time.
+function closeAssistant() {
+  document.getElementById("assistantPanel").classList.add("hidden");
+  document.getElementById("assistantToggle").setAttribute("aria-expanded", "false");
+}
 function isAdminChatOpen() {
   return !document.getElementById("adminChatPanel").classList.contains("hidden");
 }
@@ -1416,6 +1421,7 @@ function setAdminChatOpen(open, requestedStation) {
     launcher.focus({ preventScroll: true });
     return;
   }
+  closeAssistant();
   const stations = adminChatStations();
   adminChatStation = [requestedStation, adminChatStation, selectedStationDetail, stations[0]]
     .find((name) => stations.includes(name)) || "";
@@ -1841,6 +1847,7 @@ function setStationInboxOpen(open) {
     launcher.focus({ preventScroll: true });
     return;
   }
+  closeAssistant();
   markStationMessagesRead();
   render();
   const history = document.getElementById("stationInboxHistory");
@@ -2557,7 +2564,6 @@ function nav(name) {
     stationDetail: selectedStationDetail || "Station details",
     adminNotifications: "Notifications",
     feedback: "Notifications",
-    assistant: "Assistant",
   };
   const title = titles[name] || titles.dashboard;
   document.getElementById("pageTitle").textContent = title;
@@ -2578,7 +2584,7 @@ function nav(name) {
         ? "Replacement planning watchlist"
         : "Fleet inventory";
   const stationCars = role === "station" && name === "vehicles";
-  const special = name === "stations" || name === "stationDetail" || name === "adminNotifications" || name === "feedback" || name === "report" || name === "reportHistory" || name === "assistant";
+  const special = name === "stations" || name === "stationDetail" || name === "adminNotifications" || name === "feedback" || name === "report" || name === "reportHistory";
   document.getElementById("inventorySection").classList.toggle("hidden", special || stationCars);
   document.getElementById("stationCarsPanel").classList.toggle("hidden", !stationCars);
   document.getElementById("stationCreatePanel").classList.toggle("hidden", name !== "report" || role !== "station");
@@ -2589,9 +2595,6 @@ function nav(name) {
   document.getElementById("stationDetailsPanel").classList.toggle("hidden", name !== "stationDetail" || role !== "admin");
   document.getElementById("adminNotificationsPanel").classList.toggle("hidden", name !== "adminNotifications" || role !== "admin");
   document.getElementById("feedbackPanel").classList.toggle("hidden", name !== "feedback" || role !== "station");
-  document.getElementById("assistantPanel").classList.toggle("hidden", name !== "assistant");
-  // The message button would cover the assistant's Ask button.
-  document.body.classList.toggle("on-assistant", name === "assistant");
   // Dashboard metrics and fleet overview belong only on the dashboard tab.
   const isAdminDashboard = role === "admin" && name === "dashboard";
   document.querySelector(".metric-grid").classList.toggle("hidden", !isAdminDashboard);
@@ -2642,7 +2645,7 @@ document.querySelectorAll("[data-schedule-filter]").forEach((button) => button.a
 }));
 updateScheduleIntervalFields();
 document.getElementById("alertsBtn").onclick = () => nav(role === "station" ? "feedback" : "adminNotifications");
-// Below 1340px the menu slides in from the left; wider screens show it in the top bar.
+// Below 1200px the menu slides in from the left; wider screens show it in the top bar.
 function setNavOpen(isOpen) {
   const shell = document.getElementById("appShell");
   const toggle = document.getElementById("navToggle");
@@ -2659,7 +2662,7 @@ document.querySelectorAll(".nav-item[data-nav]").forEach((item) => item.addEvent
 document.addEventListener("keydown", (event) => {
   if (event.key === "Escape" && document.getElementById("appShell").classList.contains("nav-open")) setNavOpen(false);
 });
-window.matchMedia("(min-width: 1340px)").addEventListener("change", (event) => {
+window.matchMedia("(min-width: 1200px)").addEventListener("change", (event) => {
   if (event.matches) setNavOpen(false);
 });
 // The profile button opens account actions; outside clicks and Escape close them.

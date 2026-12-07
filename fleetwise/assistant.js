@@ -1,4 +1,4 @@
-// The Assistant page: people ask about vehicle care, and answers come from saved documents.
+// The Assistant chat box: people ask about vehicle care, and answers come from saved documents.
 (() => {
   const list = document.getElementById("assistantMessages");
   const form = document.getElementById("assistantForm");
@@ -15,7 +15,7 @@
     item.innerHTML = html;
     list.append(item);
     // Show the start of a long answer instead of its end.
-    list.scrollTop = item.offsetTop - list.offsetTop - 12;
+    list.scrollTop = item.offsetTop - 12;
     return item;
   }
 
@@ -43,7 +43,7 @@
       waiting.innerHTML = `<p>${esc(error.status ? error.message : "The server could not be reached. Try again.")}</p>`;
       if (!box.value) box.value = question;
     }
-    list.scrollTop = waiting.offsetTop - list.offsetTop - 12;
+    list.scrollTop = waiting.offsetTop - 12;
     busy = send.disabled = false;
   }
 
@@ -60,7 +60,29 @@
   document.getElementById("assistantPanel").addEventListener("click", (event) => {
     const example = event.target.closest("[data-assistant-example]");
     if (example) ask(example.textContent);
-    if (event.target.closest("[data-assistant-report]")) nav("report");
+    if (event.target.closest("[data-assistant-report]")) {
+      closeAssistant();
+      nav("report");
+    }
+  });
+
+  // ---- Opening and closing ----
+
+  const panel = document.getElementById("assistantPanel");
+  const launcher = document.getElementById("assistantToggle");
+  function close() {
+    closeAssistant();
+    launcher.focus({ preventScroll: true });
+  }
+  launcher.addEventListener("click", () => {
+    if (!panel.classList.contains("hidden")) return close();
+    panel.classList.remove("hidden");
+    launcher.setAttribute("aria-expanded", "true");
+    document.getElementById("assistantClose").focus({ preventScroll: true });
+  });
+  document.getElementById("assistantClose").addEventListener("click", close);
+  panel.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") close();
   });
 
   // ---- Documents (administrator only) ----

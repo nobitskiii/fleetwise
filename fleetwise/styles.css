@@ -1105,7 +1105,7 @@ textarea:focus {
   .schedule-history-section{padding-right:12px;padding-left:12px}
 }
 
-/* App shell: one white bar with pill navigation. Below 1340px the links move into a slide-out menu. */
+/* App shell: one white bar with pill navigation. Below 1200px the links move into a slide-out menu. */
 .topbar {
   position: sticky;
   top: 12px;
@@ -1294,11 +1294,11 @@ textarea:focus {
   color: var(--red);
 }
 
-@media (max-width: 1559px) {
+@media (max-width: 1399px) {
   .profile-menu-identity, .profile-menu-chevron { display: none; }
   .nav-item { padding-inline: 14px; }
 }
-@media (max-width: 1339px) {
+@media (max-width: 1199px) {
   .topbar { justify-content: flex-start; padding-left: 10px; }
   .workspace-account-actions { margin-left: auto; }
   .nav-toggle { display: grid; flex: none; width: 44px; height: 44px; border: 0; border-radius: 50%; background: var(--surface-soft); color: var(--ink); }
@@ -2359,10 +2359,19 @@ select {
 }
 
 /* ---- Assistant ---- */
-#assistantMessages { position: relative; height: calc(100vh - 420px); height: calc(100dvh - 420px); min-height: 280px; }
+/* The assistant button sits above the message button. An open chat box uses the corner by itself. */
+#assistantWidget { bottom: calc(max(var(--chat-edge), env(safe-area-inset-bottom)) + 66px); }
+#assistantWidget:has(.station-chat:not(.hidden)) { bottom: max(var(--chat-edge), env(safe-area-inset-bottom)); }
+#appShell:has(#assistantPanel:not(.hidden)) .station-inbox-widget:not(#assistantWidget),
+#appShell:has(.station-inbox-widget:not(#assistantWidget) .station-chat:not(.hidden)) #assistantWidget { display: none; }
+#assistantToggle { background: var(--solid); color: var(--on-solid); }
+#assistantDocuments { margin-inline-start: auto; min-height: 40px; }
+#assistantDocuments:not(.role-hidden) + .station-inbox-close { margin-inline-start: 0; }
+#assistantMessages { position: relative; }
+#assistantForm .btn { min-height: 44px; }
 .assistant-examples { display: flex; flex-wrap: wrap; gap: 8px; }
 .assistant-examples .btn { height: auto; min-height: 44px; white-space: normal; text-align: left; }
-.assistant-source { max-width: min(82%, 600px); margin-top: 8px; color: var(--muted); font-size: 13px; }
+.assistant-source { max-width: 100%; margin-top: 8px; color: var(--muted); font-size: 13px; }
 .assistant-source summary { min-height: 24px; cursor: pointer; }
 .assistant-source blockquote { margin: 6px 0; padding: 10px 14px; border-left: 3px solid var(--brand); background: var(--surface-soft); white-space: pre-wrap; overflow-wrap: anywhere; }
 .assistant-source a { color: var(--green); }
@@ -2370,4 +2379,3 @@ select {
 .assistant-note { margin: 0; padding: 0 16px 14px; color: var(--muted); font-size: 12px; }
 .assistant-documents > div { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 52px; padding: 6px 0; border-bottom: 1px solid var(--line); }
 .assistant-documents span { min-width: 0; overflow-wrap: anywhere; }
-.on-assistant .station-inbox-widget { display: none; }

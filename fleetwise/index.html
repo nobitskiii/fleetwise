@@ -190,7 +190,6 @@
         </button>
         <button class="nav-item admin-only" data-nav="stations" title="Stations &amp; reports"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-5h6v5M8 9h.01M12 9h.01M16 9h.01M8 12h.01M12 12h.01M16 12h.01"/></svg><span>Stations &amp; reports</span></button>
         <button class="nav-item station-only" data-nav="feedback" title="Notifications"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg><span>Notifications</span></button>
-        <button class="nav-item" data-nav="assistant" title="Assistant"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9zM18.5 16v5M16 18.5h5"/></svg><span>Assistant</span></button>
         </nav>
           </div>
           <div id="navBackdrop" class="nav-backdrop"></div>
@@ -419,15 +418,6 @@
             <div class="panel-head"><div><div class="panel-title">Notifications from fleet administration</div></div></div>
             <div id="stationFeedbackList" class="role-panel-body"></div>
           </section>
-          <!-- Answers vehicle questions from saved manuals and guides. -->
-          <section id="assistantPanel" class="panel hidden">
-            <div class="panel-head"><div><div class="panel-title">Ask about vehicle care</div></div><button type="button" id="assistantDocuments" class="btn secondary admin-only">Documents</button></div>
-            <div id="assistantMessages" class="station-chat-history" role="log" aria-label="Conversation" tabindex="0">
-              <div id="assistantStart" class="assistant-examples"><button type="button" class="btn secondary" data-assistant-example>What should I do if the engine overheats?</button><button type="button" class="btn secondary" data-assistant-example>When should a tire be replaced?</button><button type="button" class="btn secondary" data-assistant-example>What should I check before driving?</button></div>
-            </div>
-            <form id="assistantForm" class="station-chat-composer"><textarea id="assistantQuestion" rows="1" required maxlength="500" aria-label="Your question" placeholder="Type your question…"></textarea><button class="btn primary">Ask</button></form>
-            <p class="assistant-note">Answered by AI, which can make mistakes. Don't type names or case details.</p>
-          </section>
           <!-- Station view follows the mobile reference: overdue alert, quick report, filters, car cards. -->
           <section id="stationCarsPanel" class="panel hidden station-only">
             <div class="panel-head"><div><div class="panel-title">My station vehicles</div></div></div>
@@ -616,6 +606,24 @@
         <button id="stationInboxToggle" class="btn primary station-inbox-launcher" type="button" aria-controls="stationInboxPanel" aria-expanded="false" aria-label="Messages">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M21 11a8 8 0 0 1-8 8H7l-4 3V11a9 9 0 0 1 18 0Z"/></svg>
           <span id="stationInboxBadge" class="station-inbox-launcher-badge hidden" aria-hidden="true"></span>
+        </button>
+      </div>
+      <!-- Answers vehicle questions from saved manuals and guides. -->
+      <div id="assistantWidget" class="station-inbox-widget">
+        <section id="assistantPanel" class="station-chat hidden" aria-labelledby="assistantTitle">
+          <div class="station-chat-header">
+            <h3 id="assistantTitle">Assistant</h3>
+            <button type="button" id="assistantDocuments" class="btn secondary admin-only">Documents</button>
+            <button type="button" id="assistantClose" class="btn secondary station-inbox-close" aria-label="Close assistant">×</button>
+          </div>
+          <div id="assistantMessages" class="station-chat-history" role="log" aria-label="Conversation" tabindex="0">
+            <div id="assistantStart" class="assistant-examples"><button type="button" class="btn secondary" data-assistant-example>What should I do if the engine overheats?</button><button type="button" class="btn secondary" data-assistant-example>When should a tire be replaced?</button><button type="button" class="btn secondary" data-assistant-example>What should I check before driving?</button></div>
+          </div>
+          <form id="assistantForm" class="station-chat-composer"><textarea id="assistantQuestion" rows="1" required maxlength="500" aria-label="Your question" placeholder="Ask about vehicle care…"></textarea><button class="btn primary">Ask</button></form>
+          <p class="assistant-note">AI can make mistakes. Don't type names or case details.</p>
+        </section>
+        <button id="assistantToggle" class="btn primary station-inbox-launcher" type="button" title="Assistant" aria-controls="assistantPanel" aria-expanded="false" aria-label="Assistant">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M11 3l2.200 5.800L19 11l-5.800 2.200L11 19l-2.200-5.800L3 11l5.800-2.200zM19 16.500v5M16.500 19h5"/></svg>
         </button>
       </div>
     </div>
