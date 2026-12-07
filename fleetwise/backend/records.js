@@ -38,7 +38,11 @@ async function visibleState(user) {
   const version = await currentVersion();
   const state = { stations: (await query("SELECT name FROM stations ORDER BY position")).map((row) => row.name) };
   for (const name of order) state[name] = (await query(`SELECT data FROM ${collections[name].table} ORDER BY position`)).map((row) => row.data);
-  if (user.role === "admin") return { version, state };
+  if (user.role === "admin") {
+    // Lets the administrator see which stations can already log in. Passwords are never sent.
+    state.stationsWithPassword = (await query("SELECT station FROM users WHERE role = 'station'")).map((row) => row.station);
+    return { version, state };
+  }
 
   const mine = (name) => same(name, user.station);
   const ownVehicles = new Set(state.vehicles.filter((vehicle) => mine(vehicle.station)).map((vehicle) => vehicle.id));

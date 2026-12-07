@@ -982,6 +982,8 @@ function render() {
     document.getElementById("tableTitle").textContent =
       "Replacement planning watchlist";
   else document.getElementById("tableTitle").textContent = "Fleet inventory";
+  // The inventory page already has this title at the top, so its search box goes here instead.
+  document.getElementById("tableTitle").classList.toggle("hidden", currentNav === "vehicles");
 }
 // Draw only this station's cars, with report age and status filters.
 function renderStationCars() {
@@ -1325,8 +1327,9 @@ function renderStationReports() {
       ? `<small class="station-unread-indicator">${[[unreadReportCount, "unread report(s)"], [unreadMessageCount, "unread by station"], [unreadReplyCount, "unread reply(s)"]].filter(([count]) => count).map(([count, label]) => `${count} ${label}`).join(" · ")}</small>`
       : "";
     const canDelete = stationIndex >= 0;
+    const hasPassword = state.stationsWithPassword?.includes(name);
     const loginLabel = canDelete ? stationLoginName(name) : "";
-    return `<article class="station-tile" onclick="openStationTile(event, ${detailIndex})"><span class="station-tile-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-5h6v5M8 9h.01M12 9h.01M16 9h.01M8 12h.01M12 12h.01M16 12h.01"/></svg></span><button type="button" class="station-tile-open" aria-label="Open ${esc(name)} details" onclick="openStationDetailsFromSummary(${detailIndex})"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7M8 7h9v9"/></svg></button><div class="station-tile-body"><span class="station-tile-label">Station</span><button type="button" class="station-tile-name" onclick="openStationDetailsFromSummary(${detailIndex})">${esc(name)}</button><small class="station-tile-stats">${units.length} vehicle(s) · ${reports.length} report(s) · ${money(spend)}</small><small class="station-tile-stats">Distance: ${distanceSummary}</small>${unreadStatus}${requestStatus}</div><div class="station-tile-foot">${requestButton}<span class="station-tile-actions">${canDelete ? `<button type="button" class="station-tile-icon-btn danger" title="Delete ${esc(name)}" aria-label="Delete ${esc(name)}" onclick="deleteStation(${stationIndex})"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg></button><button type="button" class="station-tile-icon-btn" title="Copy login name (${esc(loginLabel)})" aria-label="Copy login name for ${esc(name)}" onclick="copyStationLogin(${stationIndex})"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg></button>${FleetwiseServer.online ? `<button type="button" class="station-tile-icon-btn" title="Set password for ${esc(name)}" aria-label="Set password for ${esc(name)}" onclick="openStationPassword(${stationIndex})"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></button>` : ""}` : ""}</span></div></article>`;
+    return `<article class="station-tile" onclick="openStationTile(event, ${detailIndex})"><span class="station-tile-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-5h6v5M8 9h.01M12 9h.01M16 9h.01M8 12h.01M12 12h.01M16 12h.01"/></svg></span><button type="button" class="station-tile-open" aria-label="Open ${esc(name)} details" onclick="openStationDetailsFromSummary(${detailIndex})"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7M8 7h9v9"/></svg></button><div class="station-tile-body"><span class="station-tile-label">Station</span><button type="button" class="station-tile-name" onclick="openStationDetailsFromSummary(${detailIndex})">${esc(name)}</button><small class="station-tile-stats">${units.length} vehicle(s) · ${reports.length} report(s) · ${money(spend)}</small><small class="station-tile-stats">Distance: ${distanceSummary}</small>${unreadStatus}${requestStatus}</div><div class="station-tile-foot">${requestButton}<span class="station-tile-actions">${canDelete ? `<button type="button" class="station-tile-icon-btn danger" title="Delete ${esc(name)}" aria-label="Delete ${esc(name)}" onclick="deleteStation(${stationIndex})"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg></button><button type="button" class="station-tile-icon-btn" title="Copy login name (${esc(loginLabel)})" aria-label="Copy login name for ${esc(name)}" onclick="copyStationLogin(${stationIndex})"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg></button>${FleetwiseServer.online ? `<button type="button" class="station-tile-icon-btn ${hasPassword ? "password-set" : ""}" title="${hasPassword ? "Password set" : "Set password"}" aria-label="${hasPassword ? "Password set" : "Set password"} for ${esc(name)}" onclick="openStationPassword(${stationIndex})"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></button>` : ""}` : ""}</span></div></article>`;
   }).join("") + '<button type="button" class="station-add-tile" onclick="openAddStation()"><span aria-hidden="true">+</span><b>Add station</b><small>Create a station and its login</small></button>';
   const feedbackList = document.getElementById("stationFeedbackList");
   if (feedbackList && role === "station") {
@@ -2868,14 +2871,20 @@ function openAddStation() {
   document.getElementById("newStationName").focus();
 }
 // Give a station its sign-in password, or replace one it forgot.
-function openStationPassword(index) {
+function openStationPassword(index, changing = false) {
   const name = state.stations[index];
   if (role !== "admin" || !name) return;
-  modal("Set station password", `${esc(name)} · Username: ${esc(stationLoginName(name))}`, `<form id="stationPasswordForm" class="form"><div class="field"><label>New password (8 or more characters)</label><input name="password" type="password" required minlength="8" maxlength="200" autocomplete="new-password"></div><div class="form-actions"><button type="button" class="btn secondary" onclick="closeModal()">Cancel</button><button class="btn primary">Save password</button></div></form>`);
+  const hasPassword = state.stationsWithPassword?.includes(name);
+  if (hasPassword && !changing) {
+    modal("Station login", esc(name), `<div class="form"><div class="detail-cards"><div class="detail-card"><small>Username</small><b>${esc(stationLoginName(name))}</b></div><div class="detail-card"><small>Password</small><b>Already set</b></div></div><div class="form-actions"><button type="button" class="btn secondary" onclick="openStationPassword(${index}, true)">Change password</button><button type="button" class="btn primary" onclick="closeModal()">Done</button></div></div>`);
+    return;
+  }
+  modal(hasPassword ? "Change station password" : "Set station password", `${esc(name)} · Username: ${esc(stationLoginName(name))}`, `<form id="stationPasswordForm" class="form"><div class="field"><label>New password (8 or more characters)</label><input name="password" type="password" required minlength="8" maxlength="200" autocomplete="new-password"></div><div class="form-actions"><button type="button" class="btn secondary" onclick="closeModal()">Cancel</button><button class="btn primary">Save password</button></div></form>`);
   document.getElementById("stationPasswordForm").onsubmit = (event) => {
     event.preventDefault();
     FleetwiseServer.setStationPassword(name, event.target.elements.password.value).then(() => {
       closeModal();
+      render();
       toast(`Password saved for ${name}.`);
     }, (error) => toast(error.message));
   };

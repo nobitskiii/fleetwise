@@ -70,6 +70,7 @@ window.FleetwiseServer = (() => {
       });
     }
     state.stations = records.stations;
+    state.stationsWithPassword = records.stationsWithPassword || [];
   }
 
   function receive(result, unsent) {
@@ -164,7 +165,7 @@ window.FleetwiseServer = (() => {
     },
     changePassword: (current, next) => api("POST", "/password", { current, next }),
     addStation: (name, password) => api("POST", "/stations", { name, password }).then((result) => sync().then(() => result)),
-    setStationPassword: (name, password) => api("POST", `/stations/${encodeURIComponent(name)}/password`, { password }),
+    setStationPassword: (name, password) => api("POST", `/stations/${encodeURIComponent(name)}/password`, { password }).then(sync),
     deleteStation: (name) => sync().then(() => api("DELETE", "/stations/" + encodeURIComponent(name))).then(sync),
   };
 })();

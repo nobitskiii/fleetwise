@@ -502,25 +502,29 @@
           </section>
           <section class="panel table-panel" id="inventorySection">
             <div class="table-top">
-              <div>
-                <div class="panel-title" id="tableTitle">Fleet inventory</div>
+              <div class="panel-title" id="tableTitle">Fleet inventory</div>
+              <div class="search">
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                >
+                  <circle cx="11" cy="11" r="7" />
+                  <path d="m16 16 4 4" /></svg
+                ><input
+                  id="searchInput"
+                  placeholder="Search fleet…"
+                  aria-label="Search inventory"
+                />
               </div>
               <div class="tools">
-                <div class="search">
-                  <svg
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="2"
-                  >
-                    <circle cx="11" cy="11" r="7" />
-                    <path d="m16 16 4 4" /></svg
-                  ><input
-                    id="searchInput"
-                    placeholder="Search fleet…"
-                    aria-label="Search inventory"
-                  />
-                </div>
+                <select class="filter" id="repairPeriodFilter" aria-label="Repair cost period">
+                  <option value="ytd" selected>Repairs: Year to date</option>
+                  <option value="month">Repairs: This month</option>
+                  <option value="year">Repairs: Past year</option>
+                  <option value="all">Repairs: All time</option>
+                </select>
                 <select class="filter admin-only" id="fleetStationFilter" aria-label="Filter inventory by station">
                   <option value="">All stations</option>
                 </select>
@@ -545,7 +549,7 @@
                     <th>Station</th>
                     <th>Acquired</th>
                     <th>Useful life</th>
-                    <th><label class="repair-period-label">Repairs <select id="repairPeriodFilter" aria-label="Repair cost period"><option value="ytd" selected>Year to date</option><option value="month">This month</option><option value="year">Past year</option><option value="all">All time</option></select></label></th>
+                    <th>Repairs</th>
                     <th>Last report</th>
                     <th>Status</th>
                     <th></th>
