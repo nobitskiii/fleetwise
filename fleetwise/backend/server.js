@@ -3,6 +3,7 @@ const express = require("express");
 const path = require("node:path");
 const { openDatabase, query } = require("./db");
 const accounts = require("./accounts");
+const assistant = require("./assistant");
 const { Problem, visibleState, currentVersion, findPhoto, saveChanges, saving, removeStation } = require("./records");
 
 const published = process.env.NODE_ENV === "production";
@@ -133,6 +134,30 @@ app.get("/api/photos/:repairId/:kind", async (request, response) => {
   response.set("Cache-Control", "private, max-age=3600").type(photo.mime).send(Buffer.from(photo.bytes));
 });
 
+// ---- Assistant ----
+
+// The free AI plan is limited, so each account may ask 30 questions before a 15-minute rest.
+app.post("/api/assistant", async (request, response) => {
+  const key = `assistant ${request.user.username}`;
+  if (triesFor(key) >= 30) throw new Problem("That is a lot of questions. Wait 15 minutes, then try again.", 429);
+  countTry(key);
+  response.json(await assistant.answerQuestion(request.body));
+});
+
+app.use("/api/documents", (request, response, next) => {
+  if (request.user.role !== "admin") throw new Problem("Your account cannot make that change.", 403);
+  next();
+});
+app.get("/api/documents", async (request, response) => response.json(await assistant.listDocuments()));
+app.post("/api/documents", async (request, response) => {
+  await assistant.addDocument(request.body);
+  response.json({});
+});
+app.delete("/api/documents/:id", async (request, response) => {
+  await assistant.removeDocument(request.params.id);
+  response.json({});
+});
+
 // ---- Stations (administrator only) ----
 
 app.use("/api/stations", (request, response, next) => {
@@ -189,6 +214,7 @@ const frontendFiles = [
   "sync.js",
   "auth.js",
   "app.js",
+  "assistant.js",
   "reset-local-demo.js",
 ];
 app.get("/", (request, response) => response.sendFile("index.html", { root: frontendRoot }));
@@ -202,7 +228,7 @@ for (const file of frontendFiles) {
 app.use((error, request, response, next) => {
   if (response.headersSent) return next(error);
   if (error instanceof Problem) return response.status(error.status).json({ message: error.message });
-  if (error.type === "entity.too.large") return response.status(413).json({ message: "That photo is too large. Try a smaller one." });
+  if (error.type === "entity.too.large") return response.status(413).json({ message: "That file is too large. Try a smaller one." });
   if (error.code === "23503") return response.status(409).json({ message: "Its vehicle or station was deleted by someone else." });
   if (error.status >= 400 && error.status < 500) return response.status(error.status).json({ message: "That request could not be read." });
   console.error(error);

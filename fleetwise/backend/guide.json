@@ -1,0 +1,60 @@
+[
+  {
+    "title": "Keeping Your Vehicle in Shape (fueleconomy.gov)",
+    "url": "https://www.fueleconomy.gov/feg/maintain.jsp",
+    "passages": [
+      "Check engine light. The check engine light, or malfunction indicator lamp, on your dashboard indicates that something is wrong with your engine. Modern vehicles are so advanced that they may seem to drive normally even when a repair is needed, which sometimes leads drivers to ignore the indicator. It could be something as minor as a loose gas cap, but it could also be a more serious issue that could reduce your fuel economy, increase emissions, or lead to costly repairs later. When the check engine light comes on, have your vehicle inspected by a mechanic.",
+      "Tire pressure. Under-inflated tires can lower gas mileage by about 0.2% for every 1 psi drop in the average pressure of all tires. Properly inflated tires are safer and last longer. The proper tire pressure for your vehicle is usually found on a sticker in the driver's side door jamb or the glove box and in your owner's manual. Do not use the maximum pressure printed on the tire's sidewall.",
+      "Engine oil (motor oil). Use the manufacturer's recommended grade of motor oil. Using 10W-30 motor oil in an engine designed to use 5W-30 can lower your gas mileage (fuel economy) by 1% to 2%.",
+      "Air filter. Replacing a clogged air filter on vehicles with fuel-injected, computer-controlled gasoline engines or diesel engines does not improve fuel economy, but it can improve acceleration. Replacing a clogged air filter on an older vehicle with a carbureted engine can improve both fuel economy and acceleration."
+    ]
+  },
+  {
+    "title": "Vehicle inspection standards: tires (US 49 CFR 570.9)",
+    "url": "https://www.law.cornell.edu/cfr/text/49/570.9",
+    "passages": [
+      "When to replace a tire: tread depth. The tread on each tire shall be not less than two thirty-seconds of an inch deep (2/32 inch, about 1.6 mm). Passenger car tires have tread depth indicators that become exposed when tread depth is less than 2/32 inch. Look for the indicators in two grooves next to each other at three places around the tire. For other vehicles, a tread gauge may be needed. Tires below this depth are worn out and fail inspection.",
+      "Tire damage. Tires shall be free from chunking, bumps, knots, or bulges that show the cord, ply, or tread separating. Tire cords or belting materials shall not be exposed in cuts or abrasions. Tires on the same axle must match in size, construction, and profile. A tire with a bulge or exposed cord fails inspection."
+    ]
+  },
+  {
+    "title": "Vehicle inspection standards: brakes (US 49 CFR 570.5)",
+    "url": "https://www.law.cornell.edu/cfr/text/49/570.5",
+    "passages": [
+      "Checking the brake pedal. With the engine running on vehicles with power brakes, press the brake pedal hard (125 pounds of force) and hold for 10 seconds. The brakes fail inspection if the pedal sinks lower or the brake warning light (brake system failure lamp) turns on. When the pedal is fully pressed, it should not travel more than 80 percent of the distance to the floor.",
+      "Brake pads and linings. The thickness of the brake lining or pad shall not be less than one thirty-second of an inch (1/32 inch, about 0.8 mm) over the rivet heads, or over the brake shoe on bonded pads. Pads that are thinner must be replaced. Linings and pads shall not have cracks that reach the rivet holes, and must be securely attached.",
+      "Brake hoses. Brake hoses shall not touch the vehicle body or chassis, and shall not be cracked, chafed, or flattened. Inspect the front brake hoses while turning the wheels from full left to full right. To inspect brake pads, discs and drums, remove at least one front wheel and one rear wheel."
+    ]
+  },
+  {
+    "title": "Vehicle inspection standards: steering (US 49 CFR 570.7)",
+    "url": "https://www.law.cornell.edu/cfr/text/49/570.7",
+    "passages": [
+      "Steering check. The steering wheel shall turn freely in both directions without binding or jamming. Free play (looseness) in the steering linkage shall not be more than one-quarter of an inch. The power steering system shall not have cracked or slipping belts, or insufficient fluid in the reservoir."
+    ]
+  },
+  {
+    "title": "Car Safety (Ready.gov)",
+    "url": "https://www.ready.gov/car",
+    "passages": [
+      "Driving in floods. Do not drive through flooded areas (baha). Six inches of water can cause a vehicle to lose control or possibly stall. A foot of water will float many cars. Be aware of areas where floodwaters have receded: roads may have weakened and could collapse under the weight of a car.",
+      "Emergency kit for the car. Keep jumper cables, flares or a reflective triangle, a cell phone charger, and a blanket in the car. Have a mechanic check the antifreeze (coolant) levels, battery and ignition system, brakes, exhaust system, fuel and air filters, lights and hazard lights, thermostat, and wipers and washer fluid.",
+      "Driving in bad weather and rain. In bad weather drive only if absolutely necessary. Do not use cruise control on slippery roads. If it becomes hard to control the car, pull over, stop the car and set the parking brake. If a power line falls on your car, stay inside until a trained person removes the wire."
+    ]
+  },
+  {
+    "title": "Fleetwise basic guide",
+    "passages": [
+      "Engine overheating (temperature gauge in the red, or steam from the hood). Pull over safely and turn off the engine. Do not open the radiator cap while the engine is hot: the coolant is under pressure and can burn you. Wait until the engine is completely cool before checking the coolant level in the reservoir. Do not keep driving an overheating vehicle because it can destroy the engine. Report it and have a mechanic check for coolant leaks, the radiator fan, the thermostat, and the water pump.",
+      "Dead battery: the car or motorcycle won't start, clicking sound, or dim lights. A weak or discharged battery, or dirty or loose battery terminals, are common causes. Follow the vehicle's manual when using jumper cables, because connecting them wrongly can damage the vehicle or make the battery explode. Keep sparks and flames away from the battery. If the battery goes flat again, have the battery and alternator tested.",
+      "Oil pressure warning light (red oil can). Stop in a safe place and turn off the engine right away. Driving with low oil pressure can destroy the engine. Check the oil level on the dipstick once the vehicle is on level ground and the oil has settled. If the light stays on after adding the correct oil, do not drive: have the vehicle towed.",
+      "Brake warning signs. A soft or sinking pedal, grinding or squealing noise, pulling to one side, or a brake warning light means the brakes need checking. If the brakes feel weak, do not use the vehicle. Report it for repair right away.",
+      "Daily check before driving a patrol vehicle. Look for leaks under the vehicle. Check the tires for damage and pressure, the engine oil and coolant levels, the brake fluid level, the lights, horn, sirens, mirrors and wipers. Test the brakes at low speed before leaving. Report any problem before using the vehicle.",
+      "Daily check before riding a motorcycle. Check both tires for pressure and damage, the front and rear brakes, the chain for slack, rust and dryness, the engine oil level, the lights, signals and horn, and that the side stand folds up. Use the chain slack and tire pressure in the motorcycle's manual.",
+      "Flat tire or burst tire while driving. Hold the steering wheel firmly, ease off the gas, do not brake hard, and pull over somewhere safe and level. Turn on the hazard lights and set the parking brake before changing the tire. Never go under a vehicle that is held up only by a jack.",
+      "When to change the engine oil and have regular service (PMS, preventive maintenance). The correct distance or months is in the owner's manual and differs by model. Police vehicles idle a lot and drive in traffic, which many manuals call severe use and need service sooner. In Fleetwise, the administrator can add a maintenance schedule under Repairs & maintenance.",
+      "Vehicle was in a flood. Do not start the engine after water has entered it, because it can be destroyed. Disconnecting the battery and towing the vehicle to a mechanic is safer. The oil, brakes and electrical parts should be checked before it is used again.",
+      "How to report a vehicle problem in Fleetwise. Open Create report, choose the vehicle, fill in the date, odometer, category and description, then save. You may attach a photo of the receipt. Past reports are in Report history."
+    ]
+  }
+]

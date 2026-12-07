@@ -84,6 +84,20 @@ CREATE TABLE IF NOT EXISTS generated_reports (
   position bigserial
 );
 
+-- Manuals the administrator adds for the assistant, cut into short passages it can search.
+CREATE TABLE IF NOT EXISTS guide_documents (
+  id text PRIMARY KEY,
+  title text NOT NULL,
+  position bigserial
+);
+
+CREATE TABLE IF NOT EXISTS guide_passages (
+  document_id text NOT NULL REFERENCES guide_documents(id) ON DELETE CASCADE,
+  page integer,
+  text text NOT NULL,
+  position bigserial
+);
+
 -- This number goes up on every change, so browsers can ask "is there anything new?"
 CREATE TABLE IF NOT EXISTS change_counter (
   only_row boolean PRIMARY KEY DEFAULT true CHECK (only_row),

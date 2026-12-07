@@ -163,6 +163,10 @@ window.FleetwiseServer = (() => {
       await api("POST", "/logout").catch(() => {});
       location.reload();
     },
+    ask: (question, previous) => api("POST", "/assistant", { question, previous }),
+    documents: () => api("GET", "/documents"),
+    addDocument: (title, pages) => api("POST", "/documents", { title, pages }),
+    deleteDocument: (id) => api("DELETE", "/documents/" + encodeURIComponent(id)),
     changePassword: (current, next) => api("POST", "/password", { current, next }),
     addStation: (name, password) => api("POST", "/stations", { name, password }).then((result) => sync().then(() => result)),
     setStationPassword: (name, password) => api("POST", `/stations/${encodeURIComponent(name)}/password`, { password }).then(sync),
