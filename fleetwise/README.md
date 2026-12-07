@@ -58,4 +58,4 @@ The source files are separated by purpose: index.html contains the page structur
 - [`backend/accounts.js`](backend/accounts.js) handles sign-in and passwords.
 - [`backend/tables.sql`](backend/tables.sql) lists the database tables.
 - [`sync.js`](sync.js) runs in the browser: it sends changes and checks for new ones every 10 seconds.
-- [`backend/assistant.js`](backend/assistant.js) is the RAG assistant. It finds matching passages in the saved documents, then Gemini answers using only those passages. Set `GEMINI_API_KEY` in the hosting service (or `backend/.env`); without it, the matching passages are shown instead. Vehicle and repair records are never sent.
+- [`backend/assistant.js`](backend/assistant.js) is the RAG assistant. It finds matching passages in the saved documents, then an AI model on Groq answers using only those passages. Set `GROQ_API_KEY` in the hosting service (or `backend/.env`); without it, the matching passages are shown instead. Vehicle and repair records are never sent.
