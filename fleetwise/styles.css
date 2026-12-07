@@ -2359,11 +2359,10 @@ select {
 }
 
 /* ---- Assistant ---- */
-/* The assistant button sits above the message button. An open chat box uses the corner by itself. */
+/* The assistant button sits above the message button. Chat boxes open above both, so neither is covered. */
 #assistantWidget { bottom: calc(max(var(--chat-edge), env(safe-area-inset-bottom)) + 66px); }
-#assistantWidget:has(.station-chat:not(.hidden)) { bottom: max(var(--chat-edge), env(safe-area-inset-bottom)); }
-#appShell:has(#assistantPanel:not(.hidden)) .station-inbox-widget:not(#assistantWidget),
-#appShell:has(.station-inbox-widget:not(#assistantWidget) .station-chat:not(.hidden)) #assistantWidget { display: none; }
+.station-inbox-widget:not(#assistantWidget) > .station-chat { margin-bottom: 66px; }
+.station-inbox-widget > .station-chat { max-height: calc(100vh - 160px); max-height: calc(100dvh - 160px - env(safe-area-inset-bottom)); }
 #assistantToggle { background: var(--solid); color: var(--on-solid); }
 #assistantDocuments { margin-inline-start: auto; min-height: 40px; }
 #assistantDocuments:not(.role-hidden) + .station-inbox-close { margin-inline-start: 0; }
@@ -2379,3 +2378,7 @@ select {
 .assistant-note { margin: 0; padding: 0 16px 14px; color: var(--muted); font-size: 12px; }
 .assistant-documents > div { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 52px; padding: 6px 0; border-bottom: 1px solid var(--line); }
 .assistant-documents span { min-width: 0; overflow-wrap: anywhere; }
+/* On a phone held sideways, chat boxes open beside the buttons instead. */
+@media (max-height: 520px) and (min-width: 520px) {
+  .station-inbox-widget > .station-chat.station-chat { position: fixed; right: calc(82px + env(safe-area-inset-right)); bottom: 12px; margin: 0; max-height: calc(100dvh - 98px); }
+}

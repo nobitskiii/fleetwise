@@ -76,6 +76,8 @@
   }
   launcher.addEventListener("click", () => {
     if (!panel.classList.contains("hidden")) return close();
+    if (isAdminChatOpen()) setAdminChatOpen(false);
+    if (isStationInboxOpen()) setStationInboxOpen(false);
     panel.classList.remove("hidden");
     launcher.setAttribute("aria-expanded", "true");
     document.getElementById("assistantClose").focus({ preventScroll: true });
