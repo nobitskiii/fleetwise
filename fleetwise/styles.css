@@ -2302,14 +2302,6 @@ select {
   .report-table td[data-label]::before { content: attr(data-label); display: block; margin-bottom: 2px; color: var(--muted); font-size: 12px; }
 }
 
-/* ---- AI damage check ---- */
-.damage-canvas { display: block; width: auto; max-width: 100%; max-height: 420px; margin: 6px auto 0; border-radius: 16px; }
-.damage-results { display: grid; gap: 8px; margin-top: 6px; }
-.damage-results .photo-actions { margin-top: 4px; }
-.field .damage-item { display: flex; align-items: center; gap: 12px; min-height: 48px; padding: 8px 14px; border-radius: 14px; background: var(--surface-soft); font-size: 14px; cursor: pointer; }
-.field .damage-item input { flex: none; width: 20px; height: 20px; min-height: 0; accent-color: var(--brand); }
-.damage-item b { flex: 1; font-weight: 500; }
-
 /* ---- Connection badge ---- */
 .live.not-saved { color: var(--red); }
 .live.not-saved .dot { background: var(--red); box-shadow: none; }

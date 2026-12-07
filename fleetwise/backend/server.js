@@ -16,14 +16,14 @@ app.use((request, response, next) => {
   response.set({
     "X-Content-Type-Options": "nosniff",
     "Referrer-Policy": "same-origin",
-    // The page may only load from these places: itself, its libraries, its font, and the AI model.
+    // The page may only load from these places: itself, its libraries, and its font.
     "Content-Security-Policy": [
       "default-src 'self'",
       "script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' blob: https://cdn.jsdelivr.net",
       "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
       "font-src 'self' data: https://fonts.gstatic.com",
       "img-src 'self' data: blob:",
-      "connect-src 'self' data: blob: https://cdn.jsdelivr.net https://huggingface.co https://*.hf.co",
+      "connect-src 'self' data: blob: https://cdn.jsdelivr.net",
       "worker-src 'self' blob:",
       "frame-ancestors 'none'",
       "form-action 'self'",
@@ -188,17 +188,13 @@ const frontendFiles = [
   "theme.js",
   "sync.js",
   "auth.js",
-  "damage-ai.js",
   "app.js",
   "reset-local-demo.js",
-  "models/vehicle-damage.onnx",
 ];
 app.get("/", (request, response) => response.sendFile("index.html", { root: frontendRoot }));
 for (const file of frontendFiles) {
-  // The AI model never changes, so browsers may keep it. Everything else is checked for updates.
-  const options = file.endsWith(".onnx")
-    ? { root: frontendRoot, maxAge: "30d", immutable: true }
-    : { root: frontendRoot, headers: { "Cache-Control": "no-cache" }, cacheControl: false };
+  // Browsers check for a newer copy each time, so updates show up right away.
+  const options = { root: frontendRoot, headers: { "Cache-Control": "no-cache" }, cacheControl: false };
   app.get("/" + file, (request, response) => response.sendFile(file, options));
 }
 

@@ -37,7 +37,7 @@ CREATE TABLE IF NOT EXISTS repairs (
 -- Photos are kept apart so the dashboard does not download every picture.
 CREATE TABLE IF NOT EXISTS photos (
   repair_id text NOT NULL REFERENCES repairs(id) ON DELETE CASCADE,
-  kind text NOT NULL CHECK (kind IN ('photo', 'damagePhoto')),
+  kind text NOT NULL,
   mime text NOT NULL,
   bytes bytea NOT NULL,
   PRIMARY KEY (repair_id, kind)

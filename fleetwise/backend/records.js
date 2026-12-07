@@ -23,7 +23,7 @@ const collections = {
   generatedReports: { table: "generated_reports" },
 };
 const order = Object.keys(collections);
-const photoKinds = ["photo", "damagePhoto"];
+const photoKinds = ["photo"];
 const same = (a, b) => String(a || "").toLowerCase() === String(b || "").toLowerCase();
 const isObject = (value) => Boolean(value) && typeof value === "object" && !Array.isArray(value);
 
@@ -112,10 +112,6 @@ async function checkRecord(run, name, id, data) {
     checkText(data.description, "The description", 5000);
     checkText(data.provider, "The service provider", 500);
     for (const field of ["vehicleStatus", "repairStage", "reportRequestId"]) checkText(data[field], "The vehicle status", 100);
-    const findings = data.damageFindings;
-    if (findings !== undefined && !(Array.isArray(findings) && findings.length <= 20 && findings.every((item) => isObject(item) && typeof item.label === "string" && item.label.length <= 40))) {
-      throw new Problem("The damage results are not valid.");
-    }
   }
   if (name === "maintenanceScheduleHistory") {
     checkDate(data.completedDate, "The completion date", { past: true });
@@ -159,7 +155,7 @@ async function stationChange(run, user, name, id, existing, change) {
     if (!set.date || !set.description || set.cost === undefined || set.cost === "") throw new Problem("Fill in the date, cost and description.");
     return {
       set: {
-        ...pick(set, ["vehicleId", "date", "odometer", "category", "cost", "days", "description", "provider", "vehicleStatus", "repairStage", "reportRequestId", "photo", "damagePhoto", "damageFindings"]),
+        ...pick(set, ["vehicleId", "date", "odometer", "category", "cost", "days", "description", "provider", "vehicleStatus", "repairStage", "reportRequestId", "photo"]),
         id, createdAt: now, submittedByRole: "station", submittedByStation: user.station, adminReadAt: null,
       },
       unset: [],

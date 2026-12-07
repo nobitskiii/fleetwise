@@ -1182,14 +1182,10 @@ function showStationReportDetails(reportId) {
   const photoSection = photoUrl
     ? `<div class="repair-detail-section"><b>Receipt / work order photo</b><img class="repair-detail-photo" src="${photoUrl}" alt="Receipt or work order attached to this report"></div>`
     : `<div class="repair-detail-section"><b>Receipt / work order photo</b><p>${report.photo ? "An attachment is saved, but this image type cannot be previewed here." : "No photo attached."}</p></div>`;
-  const damageLabels = Array.isArray(report.damageFindings) ? report.damageFindings.map((item) => String(item.label)) : [];
-  const damageSection = typeof report.damagePhoto === "string" && /^(?:data:image\/jpeg;base64,|\/api\/photos\/)/i.test(report.damagePhoto)
-    ? `<div class="repair-detail-section"><b>AI damage check</b><p>${damageLabels.length ? "Confirmed by staff: " + esc(damageSummary(damageLabels)) : "No AI findings confirmed"}</p><img class="repair-detail-photo" src="${esc(report.damagePhoto)}" alt="Vehicle photo with confirmed damage marked"></div>`
-    : "";
   modal(
     "Maintenance report details",
     `${esc(vehicle.plate || "No plate")} · ${esc(vehicle.make || "")} ${esc(vehicle.model || vehicle.name || "Vehicle")}`,
-    `<div class="form"><div class="detail-cards"><div class="detail-card"><small>Report date</small><b>${esc(reportDate)}</b></div><div class="detail-card"><small>Category</small><b>${esc(report.category || "Maintenance")}</b></div><div class="detail-card"><small>Repair cost</small><b>${money(report.cost)}</b></div><div class="detail-card"><small>Odometer</small><b>${esc(report.odometer || "—")} km</b></div>${fundingCard}<div class="detail-card"><small>Days out of service</small><b>${esc(report.days || "0")} day(s)</b></div><div class="detail-card"><small>Vehicle status at submission</small><b>${esc(repairVehicleStatusLabel(report.vehicleStatus, report.repairStage))}</b></div></div><div class="repair-detail-section"><b>Description</b><p>${esc(report.description || "No description recorded.")}</p></div><div class="repair-detail-section"><b>Service provider / reference</b><p>${esc(report.provider || "Not recorded")}</p></div>${damageSection}${photoSection}${feedbackHistory}${feedbackForm}<div class="form-actions report-detail-export">${feedbackToggle}<div class="report-export">${reportFormatPicker()}<button type="button" class="btn secondary" onclick="downloadMaintenanceReport('${escId(report.id)}', this)">Download report</button></div><button type="button" class="btn primary" onclick="closeModal()">Close</button></div></div>`,
+    `<div class="form"><div class="detail-cards"><div class="detail-card"><small>Report date</small><b>${esc(reportDate)}</b></div><div class="detail-card"><small>Category</small><b>${esc(report.category || "Maintenance")}</b></div><div class="detail-card"><small>Repair cost</small><b>${money(report.cost)}</b></div><div class="detail-card"><small>Odometer</small><b>${esc(report.odometer || "—")} km</b></div>${fundingCard}<div class="detail-card"><small>Days out of service</small><b>${esc(report.days || "0")} day(s)</b></div><div class="detail-card"><small>Vehicle status at submission</small><b>${esc(repairVehicleStatusLabel(report.vehicleStatus, report.repairStage))}</b></div></div><div class="repair-detail-section"><b>Description</b><p>${esc(report.description || "No description recorded.")}</p></div><div class="repair-detail-section"><b>Service provider / reference</b><p>${esc(report.provider || "Not recorded")}</p></div>${photoSection}${feedbackHistory}${feedbackForm}<div class="form-actions report-detail-export">${feedbackToggle}<div class="report-export">${reportFormatPicker()}<button type="button" class="btn secondary" onclick="downloadMaintenanceReport('${escId(report.id)}', this)">Download report</button></div><button type="button" class="btn primary" onclick="closeModal()">Close</button></div></div>`,
   );
   renderReportFeedbackHistory(reportId);
   if (recipient) wireReportFeedbackForm(reportId, recipient);
@@ -1215,7 +1211,6 @@ function downloadMaintenanceReport(reportId, button) {
     ["Vehicle status at submission", repairVehicleStatusLabel(report.vehicleStatus, report.repairStage)],
     ["Service provider / reference", report.provider || "Not recorded"],
     ["Submitted by", submittedBy],
-    ...(Array.isArray(report.damageFindings) ? [["AI damage check", damageSummary(report.damageFindings.map((item) => String(item.label))) || "No AI findings confirmed"]] : []),
     ["Receipt / work order photo", report.photo ? "Available in Fleetwise" : "No photo attached"],
   ];
   const description = report.description || "No description recorded.";
@@ -2282,7 +2277,6 @@ function wireRepairStageField(statusId) {
 
 function addRepair(id, requestId = "") {
   window.repairPhotoData = null;
-  damageCheck = null;
   let v = state.vehicles.find((x) => x.id === id);
   if (!v) return;
   if (role === "station" && String(v.station || "").toLowerCase() !== String(station || "").toLowerCase()) return toast("You can only log repairs for your station's vehicles.");
@@ -2305,10 +2299,9 @@ function addRepair(id, requestId = "") {
     "Add a service event to " +
       esc(v.name || v.plate || v.make + " " + v.model) +
       ".",
-    `<form id="repairForm" class="form">${requestNote}<div class="form-note">Take a clear photo of the receipt or work order. OCR reads it in this browser and fills likely fields; review and correct everything before saving.</div><div class="form-grid"><h3 class="form-section">Receipt or work order</h3><div class="field full"><label>Receipt / work order photo</label><div class="photo-actions"><button type="button" id="takeRepairPhoto" class="btn primary">Take a photo</button><button type="button" id="chooseRepairPhoto" class="btn secondary">Choose an image</button></div><input id="repairPhoto" type="file" accept="image/*" capture="environment" hidden><input id="repairPhotoFile" type="file" accept="image/*" hidden><small id="photoStatus" class="muted-note">Take a photo or choose an image to auto-fill the form.</small></div><h3 class="form-section">AI damage check</h3><div class="field full damage-check"><label>Vehicle damage photo</label><div class="photo-actions"><button type="button" id="takeDamagePhoto" class="btn primary">Take a photo</button><button type="button" id="chooseDamagePhoto" class="btn secondary">Choose an image</button></div><input id="damageCamera" type="file" accept="image/*" capture="environment" hidden><input id="damageFile" type="file" accept="image/*" hidden><small id="damageStatus" class="muted-note" role="status">Take a close-up of the damaged part.${v.type === "Motorcycle" ? " Results may be less accurate on motorcycles." : ""}</small><canvas id="damageCanvas" class="damage-canvas hidden" role="img" aria-label="Vehicle photo with possible damage marked"></canvas><div id="damageResults" class="damage-results hidden"></div></div><h3 class="form-section">Service details</h3><div class="field"><label>Car</label><input value="${esc(v.plate || v.make + " " + v.model)}" readonly></div><div class="field"><label>Date *</label><input name="date" type="date" required max="${localDateValue()}" value="${localDateValue()}"></div><div class="field"><label>Odometer (km)</label><input name="odometer" type="number" min="0" placeholder="000000"></div><div class="field"><label for="repairCategory">Category *</label><select id="repairCategory" name="category" required><option>Brakes</option><option>Engine</option><option>Tires</option><option>Electrical</option><option>Preventive maintenance</option><option>Body / exterior</option><option>Other</option></select></div><div id="repairOtherCategoryField" class="field full hidden"><label for="repairOtherCategory">Specify repair category *</label><input id="repairOtherCategory" name="otherCategory" type="text" maxlength="100" disabled placeholder="e.g. Air conditioning or transmission"></div><div class="field"><label>Cost (₱) *</label><input name="cost" type="number" min="0" step="0.01" required placeholder="0.00"></div><div class="field"><label>Days out of service</label><input name="days" type="number" min="0" placeholder="0"></div><h3 class="form-section">Vehicle status &amp; notes</h3><div class="field"><label for="repairVehicleStatus">Vehicle status after submission</label><select id="repairVehicleStatus" name="vehicleStatus">${statusOptions}</select></div>${repairStageField(v.repairStage)}<div class="field full"><label>Description *</label><textarea name="description" required placeholder="What was repaired?"></textarea></div><div class="field full"><label>Service provider / reference</label><input name="provider" placeholder="Workshop, work order, invoice reference"></div></div><div class="form-actions"><button type="button" class="btn secondary" onclick="closeModal()">Cancel</button><button class="btn primary">Save maintenance report</button></div></form>`,
+    `<form id="repairForm" class="form">${requestNote}<div class="form-note">Take a clear photo of the receipt or work order. OCR reads it in this browser and fills likely fields; review and correct everything before saving.</div><div class="form-grid"><h3 class="form-section">Receipt or work order</h3><div class="field full"><label>Receipt / work order photo</label><div class="photo-actions"><button type="button" id="takeRepairPhoto" class="btn primary">Take a photo</button><button type="button" id="chooseRepairPhoto" class="btn secondary">Choose an image</button></div><input id="repairPhoto" type="file" accept="image/*" capture="environment" hidden><input id="repairPhotoFile" type="file" accept="image/*" hidden><small id="photoStatus" class="muted-note">Take a photo or choose an image to auto-fill the form.</small></div><h3 class="form-section">Service details</h3><div class="field"><label>Car</label><input value="${esc(v.plate || v.make + " " + v.model)}" readonly></div><div class="field"><label>Date *</label><input name="date" type="date" required max="${localDateValue()}" value="${localDateValue()}"></div><div class="field"><label>Odometer (km)</label><input name="odometer" type="number" min="0" placeholder="000000"></div><div class="field"><label for="repairCategory">Category *</label><select id="repairCategory" name="category" required><option>Brakes</option><option>Engine</option><option>Tires</option><option>Electrical</option><option>Preventive maintenance</option><option>Body / exterior</option><option>Other</option></select></div><div id="repairOtherCategoryField" class="field full hidden"><label for="repairOtherCategory">Specify repair category *</label><input id="repairOtherCategory" name="otherCategory" type="text" maxlength="100" disabled placeholder="e.g. Air conditioning or transmission"></div><div class="field"><label>Cost (₱) *</label><input name="cost" type="number" min="0" step="0.01" required placeholder="0.00"></div><div class="field"><label>Days out of service</label><input name="days" type="number" min="0" placeholder="0"></div><h3 class="form-section">Vehicle status &amp; notes</h3><div class="field"><label for="repairVehicleStatus">Vehicle status after submission</label><select id="repairVehicleStatus" name="vehicleStatus">${statusOptions}</select></div>${repairStageField(v.repairStage)}<div class="field full"><label>Description *</label><textarea name="description" required placeholder="What was repaired?"></textarea></div><div class="field full"><label>Service provider / reference</label><input name="provider" placeholder="Workshop, work order, invoice reference"></div></div><div class="form-actions"><button type="button" class="btn secondary" onclick="closeModal()">Cancel</button><button class="btn primary">Save maintenance report</button></div></form>`,
   );
   wireRepairStageField("repairVehicleStatus");
-  wireDamageCheck();
   const cameraInput = document.getElementById("repairPhoto");
   const imageInput = document.getElementById("repairPhotoFile");
   if (pendingRequests.length) {
@@ -2386,8 +2379,6 @@ function addRepair(id, requestId = "") {
     d.id = crypto.randomUUID();
     d.vehicleId = id;
     d.photo = window.repairPhotoData || null;
-    const damage = confirmedDamage();
-    if (damage) Object.assign(d, damage);
     // Photos are large, so check for space before changing any record.
     const unsupported = d.photo && !/^data:image\/(?:jpeg|png|webp|gif);base64,/i.test(d.photo);
     if (unsupported) return toast("The receipt photo type is not supported. Choose a JPG or PNG.");
@@ -2398,7 +2389,6 @@ function addRepair(id, requestId = "") {
       return toast("This browser's storage is full. Remove the photo and try again.");
     }
     window.repairPhotoData = null;
-    damageCheck = null;
     d.createdAt = new Date().toISOString();
     d.submittedByRole = role;
     if (role === "station") {
@@ -2422,109 +2412,6 @@ function addRepair(id, requestId = "") {
     closeModal();
     toast("Maintenance report saved.");
     if (role === "admin") showDetail(id);
-  };
-}
-// The damage photo being reviewed in the open report form.
-let damageCheck = null;
-// Let the AI suggest damage, then save only what the person confirms.
-function wireDamageCheck() {
-  const camera = document.getElementById("damageCamera");
-  const file = document.getElementById("damageFile");
-  const takeButton = document.getElementById("takeDamagePhoto");
-  const chooseButton = document.getElementById("chooseDamagePhoto");
-  const status = document.getElementById("damageStatus");
-  const canvas = document.getElementById("damageCanvas");
-  const results = document.getElementById("damageResults");
-  const setBusy = (busy) => { takeButton.disabled = chooseButton.disabled = busy; };
-  const removePhoto = () => {
-    damageCheck = null;
-    canvas.classList.add("hidden");
-    results.classList.add("hidden");
-    status.textContent = "Take a close-up of the damaged part.";
-    takeButton.focus();
-  };
-  takeButton.onclick = () => camera.click();
-  chooseButton.onclick = () => file.click();
-  [camera, file].forEach((input) => input.addEventListener("change", async () => {
-    const image = input.files[0];
-    input.value = "";
-    if (!image) return;
-    setBusy(true);
-    damageCheck = null;
-    results.classList.add("hidden");
-    let photo;
-    try {
-      photo = await createImageBitmap(image);
-    } catch {
-      status.textContent = "This image could not be opened. Choose a JPG or PNG photo.";
-      setBusy(false);
-      return;
-    }
-    const scale = Math.min(1, 1000 / Math.max(photo.width, photo.height));
-    canvas.width = Math.round(photo.width * scale);
-    canvas.height = Math.round(photo.height * scale);
-    canvas.getContext("2d").drawImage(photo, 0, 0, canvas.width, canvas.height);
-    canvas.classList.remove("hidden");
-    const check = { photo, findings: [] };
-    let message = "";
-    try {
-      const found = await FleetwiseDamage.detect(canvas, (text) => { status.textContent = text; });
-      check.findings = found.map((item, index) => ({ ...item, number: index + 1 }));
-      message = found.length ? "Uncheck anything that is wrong, then add it to the report." : "No damage found. The AI can miss damage, so check the vehicle yourself.";
-    } catch (error) {
-      console.error("Damage check failed", error);
-      message = "The AI could not run. Check your internet connection and try again. The photo is still attached.";
-    }
-    // The form may have been closed while the AI was working.
-    if (!canvas.isConnected) return;
-    setBusy(false);
-    damageCheck = check;
-    status.textContent = message;
-    results.innerHTML = check.findings.map((item) => `<label class="damage-item"><input type="checkbox" value="${item.number}" ${item.sure ? "checked" : ""}><b>${item.number}. ${item.label}</b><span class="tag ${item.sure ? "bad" : "warn"}">${item.sure ? "Likely" : "Possible"} · ${Math.round(item.score * 100)}%</span></label>`).join("") +
-      `<div class="photo-actions">${check.findings.length ? '<button type="button" id="addDamage" class="btn primary">Add to report</button>' : ""}<button type="button" id="removeDamage" class="btn secondary">Remove photo</button></div>`;
-    results.classList.remove("hidden");
-    const redraw = () => FleetwiseDamage.drawBoxes(canvas, photo, confirmedFindings());
-    results.querySelectorAll("input").forEach((box) => box.addEventListener("change", redraw));
-    // Show every suggestion first, including the ones still waiting for confirmation.
-    FleetwiseDamage.drawBoxes(canvas, photo, check.findings);
-    document.getElementById("removeDamage").onclick = removePhoto;
-    const addButton = document.getElementById("addDamage");
-    if (addButton) addButton.onclick = addDamageToReport;
-  }));
-}
-function confirmedFindings() {
-  if (!damageCheck) return [];
-  const checked = new Set([...document.querySelectorAll("#damageResults input:checked")].map((box) => Number(box.value)));
-  return damageCheck.findings.filter((item) => checked.has(item.number));
-}
-// For example: "2 dents" becomes "Dent (2)".
-function damageSummary(labels) {
-  const counts = new Map();
-  labels.forEach((label) => counts.set(label, (counts.get(label) || 0) + 1));
-  return [...counts].map(([label, count]) => (count > 1 ? `${label} (${count})` : label)).join(", ");
-}
-function addDamageToReport() {
-  const labels = confirmedFindings().map((item) => item.label);
-  if (!labels.length) return toast("Check at least one damage first.");
-  const form = document.getElementById("repairForm");
-  const description = form.elements.description;
-  const line = "Visible damage: " + damageSummary(labels) + ".";
-  // Adding again replaces the earlier damage line instead of repeating it.
-  const rest = description.value.split("\n").filter((text) => !text.startsWith("Visible damage: ")).join("\n").trim();
-  description.value = rest ? line + "\n" + rest : line;
-  form.elements.category.value = labels.every((label) => label === "Flat tire") ? "Tires" : "Body / exterior";
-  updateRepairCategoryField();
-  [description, form.elements.category].forEach((field) => field.classList.add("ocr-filled"));
-  toast("Damage added to the description.");
-}
-function confirmedDamage() {
-  if (!damageCheck) return null;
-  const findings = confirmedFindings();
-  const canvas = document.getElementById("damageCanvas");
-  FleetwiseDamage.drawBoxes(canvas, damageCheck.photo, findings);
-  return {
-    damagePhoto: canvas.toDataURL("image/jpeg", 0.65),
-    damageFindings: findings.map(({ label, score }) => ({ label, score: Math.round(score * 100) })),
   };
 }
 // Turn OCR output into likely repair values. Every autofilled field remains editable.

@@ -1,3 +1,2 @@
 # Never change line endings inside these files.
-*.onnx binary
 *.bat text eol=crlf
